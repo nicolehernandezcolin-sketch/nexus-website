@@ -2636,25 +2636,25 @@ body.has-feature #feat-pills{display:flex;}
     <div class="music-sub" id="ms-arte">
       <section class="ar-hero">
         <div>
-          <div class="ar-pill">Free with a toy or $10 donation · Sober space</div>
+          <div class="ar-pill">Tickets $10 · 100% to families · Sober space</div>
           <h2 class="ar-title">Mi Arte<i>es</i>Resistencia</h2>
           <div class="ar-sub">An Afro-Latin Jazz Night</div>
           <p class="ar-lede">A series highlighting musical genres and art forms that emerged from Black, Indigenous and POC communities. Aztlan Libre Galería Morán displays work from local artists capturing the music and forms of expression that developed as resistance to imperialist and colonialist structures. ¡Únete, comunidad!</p>
           <div class="ar-when"><b>Saturday, December 12 · 5–9 PM</b><span>Aztlan Libre · 2076 Logan Ave, San Diego</span></div>
           <div class="ar-ctas">
-            <button class="ar-btn ar-btn--gold" type="button" id="ar-donate" data-track="Mi Arte: donate online">Donate $10 online →</button>
+            <button class="ar-btn ar-btn--gold" type="button" id="ar-donate" data-track="Mi Arte: get tickets">Get tickets · $10 →</button>
             <a class="ar-btn ar-btn--red" href="https://maps.google.com/?q=2076+Logan+Ave+San+Diego+CA" target="_blank" rel="noopener" data-track="Mi Arte: directions">Get directions ↗</a>
             <a class="ar-btn" href="images/mi-arte/mi-arte-es-resistencia.ics" download data-track="Mi Arte: add to calendar">Add to calendar</a>
             <button class="ar-btn" type="button" id="ar-share" data-track="Mi Arte: share">Share</button>
           </div>
         </div>
-        <img class="ar-flyer" src="images/mi-arte/flyer.webp" width="1080" height="1350" alt="Mi Arte es Resistencia flyer: An Afro-Latin Jazz Night. December 12, 5 to 9 PM, 2076 Logan Ave, San Diego. One toy per participant or $10 minimum donation towards families separated by ICE.">
+        <img class="ar-flyer" src="images/mi-arte/flyer.webp" width="1080" height="1350" alt="Mi Arte es Resistencia flyer: An Afro-Latin Jazz Night. December 12, 5 to 9 PM, 2076 Logan Ave, San Diego. Tickets $10, all proceeds to families affected by ICE and immigration policies.">
       </section>
       <div class="ar-wrap">
-        <h3 class="ar-h">Getting in</h3>
+        <h3 class="ar-h">Tickets</h3>
         <div class="ar-entry">
-          <div class="ar-card"><div class="k">Option one</div><div class="v">Bring a toy</div><p>One new, unwrapped toy per participant for the community toy drive.</p></div>
-          <div class="ar-card"><div class="k">Option two</div><div class="v">$10 donation</div><p>Donate $10 online now and get a scannable entry pass on your phone, or give at the door. Nexus collects every dollar and redistributes it directly to families separated by ICE and affected by immigration policies.</p><button class="ar-btn ar-btn--red" type="button" id="ar-donate2" style="margin-top:.9rem" data-track="Mi Arte: donate online (card)">Donate $10 online →</button></div>
+          <div class="ar-card ar-card--tix"><div class="k">General admission</div><div class="v">$10</div><p><b>All proceeds go to families affected by ICE and immigration policies.</b> Nexus collects every dollar and redistributes it directly to families in San Diego. Your ticket lives on your phone with a scannable code.</p><button class="ar-btn ar-btn--red" type="button" id="ar-donate2" style="margin-top:.9rem" data-track="Mi Arte: get tickets (card)">Get tickets →</button></div>
+          <div class="ar-card"><div class="k">Want to give more?</div><div class="v">Bring a toy</div><p>Our community toy drive collects new, unwrapped toys for children in affected families this holiday season. Bring one if you can.</p></div>
         </div>
         <div class="ar-note">Sober space: respect the space and the surrounding community.</div>
         <div class="ar-note" style="border-left-color:var(--ar-gold)">Parking: street parking only. The Barrio Logan Art Crawl is the same night, so arrive early.</div>
@@ -7172,7 +7172,7 @@ const FEATURES = [
     k: 'Sat · Nov 28', t: 'Nex-Up', s: 'Tender Hooligan', pill: 'Nex-Up · RSVP', cta2: 'RSVP',
     colors: ['#7fc37a', '#161616', '#f4a7c4'], grad: '#3f8a3c', ink: '#161616', cta: ['#e8372c', '#fff7ea'], ring: '#161616' },
   { slug: 'mi-arte-2026', href: '#/music/mi-arte-es-resistencia', ends: '2026-12-13T00:00:00-08:00',
-    k: 'Sat · Dec 12', t: 'Mi Arte', s: 'es Resistencia', pill: 'Mi Arte es Resistencia →', font: 'goth', cta2: 'Toy or $10',
+    k: 'Sat · Dec 12', t: 'Mi Arte', s: 'es Resistencia', pill: 'Mi Arte es Resistencia · $10 →', font: 'goth', cta2: 'Tickets $10',
     colors: ['#c8231b', '#f3ead8', '#f2d13a'], grad: '#4a0906', ink: '#f3ead8', cta: ['#f2d13a', '#111'], pillc: ['#c8231b', '#f3ead8'], ring: '#f2d13a' },
   { slug: 'movie-night-2026', href: '#/film/movie-night', ends: '2026-12-14T00:00:00-08:00',
     k: 'Sun · Dec 13', t: 'Movie Night', s: 'Pajama Party', pill: 'Movie Night · $26', font: 'pj', cta2: '$26 · Tickets',
@@ -7540,7 +7540,7 @@ const NX_EVENTS = {
     door: 'Bass & Bars After Party · Nov 19', back: '#/music/nexus-live/tickets', ends: '2026-11-20T02:00:00-08:00' },
   'movie-night-2026': { key: 'movie-night', theme: 'pj', h: 'Movie Night <em>Pajama Party</em>', sub: 'Sunday, December 13 · 6:30–9:30 PM · UltraStar Coronado Village Theatre · 820 Orange Ave',
     door: 'Movie Night Pajama Party · Dec 13', back: '#/film/movie-night', ends: '2026-12-14T00:00:00-08:00' },
-  'mi-arte-2026': { key: 'mi-arte', theme: 'ar', h: 'Mi Arte <em>es Resistencia</em>', sub: 'Saturday, December 12 · 5–9 PM · 2076 Logan Ave, San Diego · $10 donation entry',
+  'mi-arte-2026': { key: 'mi-arte', theme: 'ar', h: 'Mi Arte <em>es Resistencia</em>', sub: 'Saturday, December 12 · 5–9 PM · Aztlan Libre, 2076 Logan Ave · All proceeds to families affected by ICE',
     door: 'Mi Arte es Resistencia · Dec 12', back: '#/music/mi-arte-es-resistencia', ends: '2026-12-13T00:00:00-08:00' },
   'nex-up-2026-11': { key: 'nex-up', theme: 'nu', h: 'Nex<em>-Up</em>', sub: 'Saturday, November 28 · 8 PM – 12 AM · Tender Hooligan · Free admission',
     door: 'Nex-Up · Nov 28', back: '#/music/nex-up/rsvp', ends: '2026-11-29T01:00:00-08:00' },
@@ -7796,9 +7796,9 @@ function nxRenderQty() {
   // Mi Arte entry is a donation: say so, here and in the final-sale line
   const isGift = NX.event === 'mi-arte-2026';
   document.getElementById('nx-tier-note').textContent = isGift
-    ? nxMoney(q.allInCents) + ' donation each, fees included'
+    ? nxMoney(q.allInCents) + ' each · all proceeds to families affected by ICE'
     : nxMoney(q.unitCents) + ' ticket + ' + nxMoney2(q.feeCents) + ' fee each';
-  document.querySelector('#nx-box .nx-final b').textContent = isGift ? 'All donations are final and non-refundable.' : 'All sales are final. Tickets are non-refundable.';
+  document.querySelector('#nx-box .nx-final b').textContent = isGift ? 'All sales are final. Tickets are non-refundable.' : 'All sales are final. Tickets are non-refundable.';
   document.getElementById('nx-total').textContent = nxMoney2(q.allInCents * nxQty);
   document.querySelector('[data-qty="-1"]').disabled = nxQty <= 1;
   document.querySelector('[data-qty="1"]').disabled = nxQty >= q.limit;
@@ -8435,7 +8435,7 @@ async function nxAccountTickets() {
 }
 async function arDonate() {
   const q = await nxCall('create-guest-checkout', { mode: 'quote', event: 'mi-arte-2026' });
-  if (q.error || q.onSale === false) { alert('Online donations are closed. You can still give at the door.'); return; }
+  if (q.error || q.onSale === false) { alert('Online tickets are closed. You can still get in at the door.'); return; }
   NX.quotes['mi-arte-2026'] = q; nxOpenBox('mi-arte-2026');
 }
 ['ar-donate', 'ar-donate2'].forEach(id => document.getElementById(id).addEventListener('click', arDonate));
@@ -8505,7 +8505,7 @@ document.getElementById('nxu-rsvp-form').addEventListener('submit', async e => {
 if (Date.now() >= Date.parse('2026-11-27T17:00:00-08:00')) { const dl = document.getElementById('nxu-deadline'); if (dl) dl.innerHTML = '<b>Now booking upcoming nights.</b> Submissions are open all year; we build every lineup from them.'; }
 document.getElementById('nxu-mine').addEventListener('click', () => { NX.event = 'nex-up-2026-11'; nxOpenTickets(); });
 document.getElementById('ar-share').addEventListener('click', async () => {
-  const data = { title: 'Mi Arte es Resistencia · Dec 12', text: 'An Afro-Latin Jazz Night · Sat, Dec 12, 5–9 PM · 2076 Logan Ave, San Diego. Bring a toy or $10.', url: 'https://nexusglobal.info/miarte' };
+  const data = { title: 'Mi Arte es Resistencia · Dec 12', text: 'An Afro-Latin Jazz Night · Sat, Dec 12, 5–9 PM · Aztlan Libre, 2076 Logan Ave. Tickets $10, all proceeds to families affected by ICE.', url: 'https://nexusglobal.info/miarte' };
   try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); document.getElementById('ar-share').textContent = 'Link copied ✓'; } } catch (e) {}
 });
 function nxFromHash() {
