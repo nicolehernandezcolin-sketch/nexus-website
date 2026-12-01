@@ -6,7 +6,7 @@
 <title>Call for Vendors · Mi Arte es Resistencia · Nexus</title>
 <meta name="description" content="Call for local vendors: Mi Arte es Resistencia, An Afro-Latin Jazz Night at KLK Border, San Ysidro. Saturday, December 12, 5–9 PM.">
 <meta property="og:title" content="Call for Vendors · Mi Arte es Resistencia">
-<meta property="og:description" content="Local vendors: join us at KLK Border, San Ysidro. Saturday, December 12, 5–9 PM.">
+<meta property="og:description" content="Local vendors: join us at KLK Border, San Ysidro. Saturday, December 12, 5–9 PM. No vendor fee. Submit by December 7.">
 <meta property="og:image" content="https://nexusglobal.info/images/mi-arte/call-for-vendors-2.jpg">
 <meta property="og:url" content="https://nexusglobal.info/vendors/">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,6 +34,7 @@ header{text-align:center;margin-bottom:30px;}
 h1{font:900 clamp(1.75rem,6.6vw,4.4rem)/1.05 Unbounded,'Arial Black',sans-serif;color:var(--ink);text-transform:uppercase;margin:14px 0 12px;}
 .jazz{font:700 clamp(1.5rem,4vw,2.1rem)/1.1 'Grenze Gotisch',Georgia,serif;color:#ffc455;margin:0;}
 .when{font-weight:700;margin:.4rem 0 0;}
+.due{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.6rem 1rem;margin:16px 0 0;}
 .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start;}
 .flyers{display:grid;gap:20px;}
 .flyers img{width:100%;height:auto;display:block;}
@@ -76,6 +77,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px;}
     <h1>Call for Vendors</h1>
     <p class="jazz">An Afro-Latin Jazz Night at KLK Border</p>
     <p class="when">Saturday, December 12 · 5–9 PM<br>195 Virginia Ave, San Ysidro</p>
+    <p class="due">Submit by Monday, December 7<br>No vendor fee · No percentage of your sales</p>
   </header>
   <div class="grid">
     <div class="flyers">
@@ -109,7 +111,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 </div>
 <script>
 const f = document.getElementById('f'), err = document.getElementById('err'), btn = f.querySelector('button'), FN = 'https://ljmeugrvvuxglwfyhxhj.supabase.co/functions/v1/vendor-call';
-if (Date.now() > Date.parse('2026-12-12T17:00:00-08:00')) { f.hidden = true; document.getElementById('closed').hidden = false; }
+if (Date.now() > Date.parse('2026-12-07T23:59:59-08:00')) { f.hidden = true; document.getElementById('closed').hidden = false; }
 // Visit tracking for the Nexus dashboard (anonymous, real site only)
 (function () {
   if (!/(^|\.)nexusglobal\.info$/.test(location.hostname)) return;
