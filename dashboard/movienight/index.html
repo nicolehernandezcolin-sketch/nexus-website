@@ -79,21 +79,39 @@ th{font:700 .66rem 'Space Mono',monospace;text-transform:uppercase;letter-spacin
 <script>
 const API = 'https://ljmeugrvvuxglwfyhxhj.supabase.co/rest/v1/rpc/event_dashboard';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqbWV1Z3J2dnV4Z2x3ZnloeGhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4NzExOTcsImV4cCI6MjA5NDQ0NzE5N30.B8O0qLMOjPKUP_xoOE3lF5R8kJOQJt6QBM3f1kkE-5k';
+// Movie Night sells on the Nexus app's server, in the app and here. Visits, clicks and any tickets sold before it moved
+// are still on the website's earlier server (API above). Both keys are public by design.
+const APP_API = 'https://valeivzqquetjjhspgjk.supabase.co/rest/v1/rpc/ticket_event_dashboard';
+const APP_KEY = 'sb_publishable_ZIsURGGqpS25wk8PO0jx7Q_b6y6r3Gi';
 const EVENT = 'movie-night-2026';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = c => '$' + (c / 100).toFixed(2);
 let pass = null; try { pass = sessionStorage.getItem('mn_pass'); } catch (e) {}
-async function load() {
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ event_slug: EVENT, passcode: pass }) });
+async function ask(url, headers) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ event_slug: EVENT, passcode: pass }) });
   const d = await r.json(); if (d.error === 'wrong_passcode') throw new Error('pass'); if (!r.ok || d.error) throw new Error('load'); return d;
+}
+async function load() {
+  const [app, old] = await Promise.all([ask(APP_API, { apikey: APP_KEY }), ask(API, { apikey: KEY, Authorization: 'Bearer ' + KEY }).catch(() => null)]);
+  return merge(app, old);
+}
+// One set of numbers from both servers. Seats left is the app server's count, which is the one that sells.
+function merge(app, old) {
+  const o = old || { tickets_sold: app.sold_elsewhere, orders: 0, gross_cents: 0, ticket_cents: 0, checked_in: 0, by_day: [], guests: [], sources: [] };
+  const days = {}; [...app.by_day, ...o.by_day].forEach(x => { days[x.day] = (days[x.day] || 0) + x.tickets; });
+  const add = k => Number(app[k] || 0) + Number(o[k] || 0);
+  return { ...app, old: !!old, tickets_sold: add('tickets_sold'), orders: add('orders'), gross_cents: add('gross_cents'), ticket_cents: add('ticket_cents'), checked_in: add('checked_in'),
+    left: app.capacity == null ? null : Math.max(0, app.capacity - app.sold_elsewhere - app.tickets_sold),
+    by_day: Object.keys(days).sort().map(day => ({ day, tickets: days[day] })), guests: [...app.guests, ...o.guests].sort((a, b) => a.name.localeCompare(b.name)),
+    sources: o.sources, page_visitors: o.page_visitors, ticket_clicks: o.ticket_clicks };
 }
 function kpi(l, v, s) { return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
 function render(d) {
   $('title').textContent = d.title; $('when').textContent = d.when + ' · ' + d.where;
   $('upd').textContent = 'Updated ' + new Date(d.generated_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  $('kpis').innerHTML = kpi('Tickets sold', d.tickets_sold + ' / 34', d.orders + ' orders · ' + Math.max(0, 34 - d.tickets_sold) + ' seats left') + kpi('Checked in', d.checked_in, 'of ' + d.tickets_sold + ' at the door')
-    + kpi('Ticket revenue', money(d.ticket_cents), money(d.gross_cents) + ' collected incl. fees') + kpi('Page visitors', d.page_visitors, d.ticket_clicks + ' tapped Get Tickets');
+  $('kpis').innerHTML = kpi('Tickets sold', d.tickets_sold + (d.capacity == null ? '' : ' / ' + d.capacity), d.orders + ' orders' + (d.left == null ? '' : ' · ' + d.left + ' seats left') + ((d.by_source || {}).app ? ' · ' + d.by_source.app + ' in the app' : '')) + kpi('Checked in', d.checked_in, 'of ' + d.tickets_sold + ' at the door')
+    + kpi('Ticket revenue', money(d.ticket_cents), money(d.gross_cents) + ' collected incl. fees') + kpi('Page visitors', d.old ? d.page_visitors : '–', d.old ? d.ticket_clicks + ' tapped Get Tickets' : 'couldn’t be loaded, nor could tickets sold before the move');
   const days = d.by_day || [], m = Math.max(1, ...days.map(x => x.tickets));
   $('chart').innerHTML = days.length ? `<div class="bars">${days.map(x => `<div style="height:${x.tickets / m * 100}%" title="${x.day}: ${x.tickets}"></div>`).join('')}</div><div class="bx"><span>${days[0].day}</span><span>${days[days.length - 1].day}</span></div>` : '<div class="empty">No sales yet.</div>';
   $('sources').innerHTML = (d.sources || []).map(s => `<div class="r"><span>${esc(s.source)}</span><b>${s.visitors}</b></div>`).join('') || '<div class="empty">No visits yet.</div>';

@@ -4284,6 +4284,19 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
 .nx-addr-map{display:inline-block;margin-top:.8rem;font-family:'Space Mono',monospace;font-size:.55rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#c8102e;padding:.6em 1em;text-decoration:none;}
 .nx-addr-mark{margin-top:.9rem;font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.08em;color:rgba(243,231,211,.55);}
 /* Movie Night Pajama Party checkout + tickets: blush, cream and cherry red, soft and cozy */
+/* Events from the feed, in the Nexus app's cream, forest and lime */
+#nx-events .nx-sheet,#nx-box[data-theme="app"] .nx-sheet{background:#F2EEE4;color:#1F201C;border:none;outline:none;border-radius:30px;}
+#nx-events .nx-h,#nx-box[data-theme="app"] .nx-h{font-family:'Archivo',sans-serif;font-weight:900;color:#3E4A26;}
+#nx-events .nx-eb,#nx-events .nx-x,#nx-box[data-theme="app"] .nx-eb,#nx-box[data-theme="app"] .nx-x,#nx-box[data-theme="app"] .nx-sub,#nx-box[data-theme="app"] .nx-back{color:#3E4A26;}
+#nx-events .nx-k,#nx-box[data-theme="app"] .nx-k{font-family:'Archivo',sans-serif;font-weight:800;color:#1F201C;}
+#nx-events .nx-small,#nx-box[data-theme="app"] .nx-small,#nx-box[data-theme="app"] .nx-fine,#nx-box[data-theme="app"] .nx-check,#nx-box[data-theme="app"] .nx-powered{color:#5A5D50;}
+#nx-box[data-theme="app"] .nx-row,#nx-box[data-theme="app"] .nx-qty{border-color:#CFC9B8;} #nx-box[data-theme="app"] .nx-qty button,#nx-box[data-theme="app"] .nx-qty output,#nx-box[data-theme="app"] .nx-total,#nx-box[data-theme="app"] .nx-total b{color:#1F201C;}
+#nx-box[data-theme="app"] .nx-in{background:#fff;border:1.5px solid #CFC9B8;border-radius:14px;color:#1F201C;} #nx-box[data-theme="app"] .nx-in::placeholder{color:#5A5D50;opacity:1;}
+#nx-events .nx-btn,#nx-box[data-theme="app"] .nx-btn{background:#3E4A26;color:#C5F37C;border-radius:99px;} #nx-box[data-theme="app"] .nx-promo-go{color:#3E4A26;border-color:#3E4A26;border-radius:99px;}
+#nx-box[data-theme="app"] .nx-err{color:#a3121a;} #nx-box[data-theme="app"] .nx-final,#nx-box[data-theme="app"] .nx-fine a,#nx-box[data-theme="app"] .nx-check a{color:#3E4A26;}
+.nx-evcard--app{background:#3E4A26;color:#F2EEE4;border-radius:24px;} .nx-evcard--app .nx-evcard-t{font-family:'Archivo',sans-serif;font-weight:900;} .nx-evcard--app .nx-evcard-go{background:#C5F37C;color:#1F201C;border-radius:99px;}
+.nx-evt{background:#FBF9F3;border-radius:22px;padding:1.2rem;margin-top:1rem;} .nx-evt.is-on{box-shadow:0 0 0 3px #C5F37C;} .nx-evt .nx-btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:.9rem;}
+.nx-evt-about{white-space:pre-line;font-size:.9rem;line-height:1.55;margin:.7rem 0 0;color:#1F201C;} .nx-evt-note{font-weight:700;font-size:.9rem;margin:.8rem 0 0;color:#3E4A26;}
 #nx-box[data-theme="pj"]{background:rgba(70,20,24,.55);backdrop-filter:blur(6px);}
 #nx-box[data-theme="pj"] .nx-sheet,#nx-tix[data-theme="pj"] .nx-sheet{background:linear-gradient(180deg,#fbf3ea,#f6dcd6);border:none;outline:none;border-radius:30px;color:#2a1416;box-shadow:0 30px 80px rgba(143,16,21,.35);}
 #nx-box[data-theme="pj"] .nx-x,#nx-tix[data-theme="pj"] .nx-x{color:#8f1015;background:#fff;border-radius:50%;width:2.2rem;height:2.2rem;padding:0;box-shadow:0 4px 12px rgba(143,16,21,.2);}
@@ -6920,6 +6933,15 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
   </div>
 </div>
 
+<div class="nx-ov" id="nx-events" hidden role="dialog" aria-modal="true" aria-labelledby="nx-events-h">
+  <div class="nx-sheet">
+    <button class="nx-x" type="button" data-nx-close aria-label="Close">✕</button>
+    <div class="nx-eb">Nexus San Diego</div>
+    <h2 class="nx-h" id="nx-events-h">Events</h2>
+    <div id="nx-events-list"></div>
+  </div>
+</div>
+
 <div class="nx-ov" id="nx-tix" hidden role="dialog" aria-modal="true" aria-labelledby="nx-tix-h">
   <div class="nx-sheet nx-sheet--tix">
     <button class="nx-x" type="button" data-nx-close aria-label="Close">✕</button>
@@ -6945,6 +6967,7 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
       <button class="nx-back nx-back--c" type="button" id="nx-code-again">Use a different email or send a new code</button>
     </form>
     <p class="nx-fine" id="nx-tix-fine" hidden>Show this live ticket at the door. The QR code changes every few seconds, so screenshots and forwarded copies won't scan. No signal or dead battery? Just give the door your name.</p>
+    <button class="nx-back nx-back--c" type="button" id="nx-code-two" hidden>Got a second code in your email? Enter it</button>
     <button class="nx-back nx-back--c" type="button" id="nx-tix-add" hidden>Bought more tickets with another email? Add them</button>
   </div>
 </div>
@@ -7166,7 +7189,7 @@ document.querySelectorAll('[data-go]').forEach(el =>
    Each month: list the events below. Past events drop off on their own ("ends");
    with none left, the Nexus globe returns to the centre.
 ════════════════════════════════════════════ */
-const FEATURES = [
+const FEATURE_PAGES = [
   { slug: 'nex-up-2026-11', href: '#/music/nex-up/rsvp', ends: '2026-11-29T01:00:00-08:00',
     k: 'Sat · Nov 28', t: 'Nex-Up', s: 'Tender Hooligan', pill: 'Nex-Up · RSVP', cta2: 'RSVP',
     colors: ['#7fc37a', '#161616', '#f4a7c4'], grad: '#3f8a3c', ink: '#161616', cta: ['#e8372c', '#fff7ea'], ring: '#161616' },
@@ -7176,8 +7199,9 @@ const FEATURES = [
   { slug: 'movie-night-2026', href: '#/film/movie-night', ends: '2026-12-14T00:00:00-08:00',
     k: 'Sun · Dec 13', t: 'Movie Night', s: 'Pajama Party', pill: 'Movie Night · $26', font: 'pj', cta2: '$26 · Tickets',
     colors: ['#f6dcd6', '#c41a1f', '#ffffff'], grad: '#e59aa5', ink: '#8f1015', cta: ['#c41a1f', '#fff'], pillc: ['#f6dcd6', '#8f1015'], ring: '#c41a1f' },
-].filter(f => Date.now() < Date.parse(f.ends)).slice(0, 3);
-const FEATURE_ON = FEATURES.length > 0;
+].filter(f => Date.now() < Date.parse(f.ends));
+// The events feed (nxLoadFeed) adds events that have no page of their own here.
+let FEATURES = FEATURE_PAGES.slice(0, 3), FEATURE_ON = FEATURES.length > 0;
 if (FEATURE_ON) document.body.classList.add('has-feature');
 function coreSize() {
   const m = Math.min(window.innerWidth, window.innerHeight);
@@ -7188,7 +7212,7 @@ function featGo(e) {
   history.pushState(null, '', e.currentTarget.getAttribute('href'));
   openRoute();
 }
-(function buildGlobes() {
+function buildGlobes() {
   if (!FEATURE_ON) return;
   const n = FEATURES.length, rad = d => d * Math.PI / 180;
   // Where each globe sits in the centre (% of the centre area) and how big it is
@@ -7232,7 +7256,8 @@ function featGo(e) {
   document.getElementById('feat-moon').innerHTML = sys + globes;
   document.getElementById('feat-pills').innerHTML = pills;
   document.querySelectorAll('#feat-moon .fm-slice,#feat-pills a').forEach(a => a.addEventListener('click', featGo));
-})();
+}
+buildGlobes();
 
 function sizeRings() {
   const vw = window.innerWidth, vh = window.innerHeight;
@@ -7529,25 +7554,31 @@ document.querySelectorAll('[data-reel-jump]').forEach(el => {
    Server side lives in the Nexus app's Supabase project (nexus-app/supabase/functions).
    Prices, the early bird switch and the 4-ticket limit are all decided there.
 ════════════════════════════════════════════ */
-// Events sold here. The door scanner picks one with #/door/<key> (or the next one coming up).
+// Events with their own page here. The door scanner picks one with #/door/<key> (or the next one coming up).
+// server: where it sells ('app' is the Nexus app's server, 'web' the website's earlier one). also: a server that still
+// holds tickets from before it moved, so the door and My Tickets look there too. Other events come from the events feed.
 const NX_EVENTS = {
-  'reelfilms-2026': { key: 'reelfilms', theme: 'reel', h: 'REEL<em>Films</em>', sub: 'Saturday, November 14 · 7–10 PM · UltraStar Coronado Village Theatre',
+  'reelfilms-2026': { server: 'app', key: 'reelfilms', theme: 'reel', h: 'REEL<em>Films</em>', sub: 'Saturday, November 14 · 7–10 PM · UltraStar Coronado Village Theatre',
     door: 'REELFilms · Nov 14', back: '#/film/reelfilms', ends: '2026-11-15T01:00:00-08:00' },
-  'reelfilms-dec-2026': { key: 'reelfilms', theme: 'reel', h: 'REEL<em>Films</em>', sub: 'Rescheduled to early 2027 · UltraStar Coronado Village Theatre',
+  'reelfilms-dec-2026': { server: 'web', key: 'reelfilms', theme: 'reel', h: 'REEL<em>Films</em>', sub: 'Rescheduled to early 2027 · UltraStar Coronado Village Theatre',
     door: 'REELFilms · 2027', back: '#/film/reelfilms/tickets', ends: '2026-12-06T01:00:00-08:00' },
-  'bass-and-bars-2026': { key: 'bass-and-bars', theme: 'bb', h: '<span class="nx-bb-big">After <b>Party</b></span><span class="nx-bb-small">Bass <b>&amp;</b> Bars</span>', sub: 'Thursday, November 19 · 10 PM – 1 AM · Uppercuts, 4932 Newport Ave, Ocean Beach',
+  'bass-and-bars-2026': { server: 'web', key: 'bass-and-bars', theme: 'bb', h: '<span class="nx-bb-big">After <b>Party</b></span><span class="nx-bb-small">Bass <b>&amp;</b> Bars</span>', sub: 'Thursday, November 19 · 10 PM – 1 AM · Uppercuts, 4932 Newport Ave, Ocean Beach',
     door: 'Bass & Bars After Party · Nov 19', back: '#/music/nexus-live/tickets', ends: '2026-11-20T02:00:00-08:00' },
-  'movie-night-2026': { key: 'movie-night', theme: 'pj', h: 'Movie Night <em>Pajama Party</em>', sub: 'Sunday, December 13 · 6:30–9:30 PM · UltraStar Coronado Village Theatre · 820 Orange Ave',
+  'movie-night-2026': { server: 'app', also: ['web'], key: 'movie-night', theme: 'pj', h: 'Movie Night <em>Pajama Party</em>', sub: 'Sunday, December 13 · 6:30–9:30 PM · UltraStar Coronado Village Theatre · 820 Orange Ave',
     door: 'Movie Night Pajama Party · Dec 13', back: '#/film/movie-night', ends: '2026-12-14T00:00:00-08:00' },
-  'mi-arte-2026': { key: 'mi-arte', theme: 'ar', h: 'Mi Arte <em>es Resistencia</em>', sub: 'Saturday, December 12 · 5–9 PM · 195 Virginia Ave, San Ysidro · All proceeds to families affected by ICE',
+  'mi-arte-2026': { server: 'web', key: 'mi-arte', theme: 'ar', h: 'Mi Arte <em>es Resistencia</em>', sub: 'Saturday, December 12 · 5–9 PM · 195 Virginia Ave, San Ysidro · All proceeds to families affected by ICE',
     door: 'Mi Arte es Resistencia · Dec 12', back: '#/music/mi-arte-es-resistencia', ends: '2026-12-13T00:00:00-08:00' },
-  'nex-up-2026-11': { key: 'nex-up', theme: 'nu', h: 'Nex<em>-Up</em>', sub: 'Saturday, November 28 · 8 PM – 12 AM · Tender Hooligan · Free admission',
+  'nex-up-2026-11': { server: 'web', key: 'nex-up', theme: 'nu', h: 'Nex<em>-Up</em>', sub: 'Saturday, November 28 · 8 PM – 12 AM · Tender Hooligan · Free admission',
     door: 'Nex-Up · Nov 28', back: '#/music/nex-up/rsvp', ends: '2026-11-29T01:00:00-08:00' },
-  'house-party-amg': { key: 'house-party', theme: 'hp', h: 'House <em>Show</em>', sub: 'SDSU Kickback · The 805 + The Junction · Sat, Nov 21 · Doors 7 PM · Address revealed the day of',
+  'house-party-amg': { server: 'web', key: 'house-party', theme: 'hp', h: 'House <em>Show</em>', sub: 'SDSU Kickback · The 805 + The Junction · Sat, Nov 21 · Doors 7 PM · Address revealed the day of',
     door: 'SDSU House Show · Nov 21', back: '#/music/house-party', ends: '2026-11-22T02:00:00-08:00' },
 };
+// Both keys are public by design.
+const NX_SERVERS = {
+  app: { url: 'https://valeivzqquetjjhspgjk.supabase.co', key: 'sb_publishable_ZIsURGGqpS25wk8PO0jx7Q_b6y6r3Gi' },
+  web: { url: 'https://ljmeugrvvuxglwfyhxhj.supabase.co' },
+};
 const NX = {
-  fn: 'https://ljmeugrvvuxglwfyhxhj.supabase.co/functions/v1/',
   event: 'reelfilms-dec-2026',
   quotes: {},
   stripeJs: 'https://js.stripe.com/endive/stripe.js',
@@ -7606,7 +7637,8 @@ function nxEventFor(page) {
   if (/mi-arte|miarte/.test(page)) return 'mi-arte-2026';
   if (/nex-up|nexup/.test(page)) return 'nex-up-2026-11';
   if (/movie-night|movienight/.test(page)) return 'movie-night-2026';
-  return null;
+  const feed = page.match(/^\/events\/([\w-]+)/);
+  return feed ? feed[1] : null;
 }
 function nxTrack(name, o) {
   o = o || {};
@@ -7709,13 +7741,12 @@ document.addEventListener('click', e => {
 
 const nxMoney = c => '$' + (c / 100).toFixed(2).replace(/\.00$/, '');
 const nxMoney2 = c => '$' + (c / 100).toFixed(2);
-// Every event sells through Nexus's own Supabase project (NX.fn). REELFilms (Nov 14) sold on the
-// earlier server, so its tickets are still looked up there.
-const NX_FN_BY_EVENT = { 'reelfilms-2026': 'https://valeivzqquetjjhspgjk.supabase.co/functions/v1/' };
-async function nxCall(name, body) {
-  const ev = (body && body.event) || NX.event;
+// The servers an event's tickets can be on, the selling one first. Events from the feed are on the app's server.
+function nxServers(slug) { const e = NX_EVENTS[slug] || {}; return [e.server || 'app', ...(e.also || [])]; }
+async function nxCall(name, body, server) {
+  server = server || nxServers((body && body.event) || NX.event)[0];
   try {
-    const r = await fetch((NX_FN_BY_EVENT[ev] || NX.fn) + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const r = await fetch(NX_SERVERS[server].url + '/functions/v1/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok && !data.error) data.error = 'Something went wrong. Please try again.';
     return data;
@@ -7863,7 +7894,7 @@ document.getElementById('nx-buy-form').addEventListener('submit', async e => {
   try {
     await nxLoad(NX.stripeJs);
     const stripe = Stripe(NX.quote.publishableKey);
-    const opts = { fetchClientSecret: async () => res.clientSecret, onComplete: () => { NXW.focus = nxThemeOfSlug(NX.event); NXA.bought = true; nxTrack('purchase_complete', { event: NX.event }); nxOrderRef = null; nxCheckout = null; nxHide('nx-box'); nxOpenTickets(); } };
+    const opts = { fetchClientSecret: async () => res.clientSecret, onComplete: () => { NXW.focus = nxThemeOfSlug(NX.event); NXW.focusTitle = NX.quote.event && NX.quote.event.title; NXA.bought = true; nxTrack('purchase_complete', { event: NX.event }); nxOrderRef = null; nxCheckout = null; nxHide('nx-box'); nxOpenTickets(); } };
     nxCheckout = stripe.createEmbeddedCheckoutPage ? await stripe.createEmbeddedCheckoutPage(opts) : await stripe.initEmbeddedCheckout(opts);
     nxHide('nx-buy-form'); nxShow('nx-pay');
     nxCheckout.mount('#nx-stripe');
@@ -8039,7 +8070,7 @@ function nxAppEntrance() {
 }
 function nxSigninStep(which) {
   nxAppEntrance();
-  nxHide('nx-tix-fine'); nxHide('nx-tix-add');
+  nxHide('nx-tix-fine'); nxHide('nx-tix-add'); nxHide('nx-code-two');
   document.getElementById('nx-signin').hidden = which !== 'email';
   document.getElementById('nx-code').hidden = which !== 'code';
   document.querySelectorAll('.nx-signin .nx-err').forEach(e => e.textContent = '');
@@ -8077,8 +8108,8 @@ function nxLocationCard(o) {
 // Wallet: every event the guest holds tickets for, each in its own look. Tap an event to open its
 // tickets, one at a time (swipe or tap the arrows), like a stadium wallet.
 const NXW = { sel: null, w: null };
-function nxThemeOfSlug(slug) { return /^bass/.test(slug || '') ? 'bb' : /^house/.test(slug || '') ? 'hs' : /^mi-arte/.test(slug || '') ? 'ar' : /^movie-night/.test(slug || '') ? 'pj' : 'reel'; }
-function nxThemeFor(title) { return /nex.?up/i.test(title || '') ? 'nu' : /bass|after party/i.test(title || '') ? 'bb' : /house/i.test(title || '') ? 'hs' : /mi arte/i.test(title || '') ? 'ar' : /pajama|movie night/i.test(title || '') ? 'pj' : 'reel'; }
+function nxThemeOfSlug(slug) { return /^bass/.test(slug || '') ? 'bb' : /^house/.test(slug || '') ? 'hs' : /^mi-arte/.test(slug || '') ? 'ar' : /^movie-night/.test(slug || '') ? 'pj' : /^nex-up/.test(slug || '') ? 'nu' : /^reelfilms/.test(slug || '') ? 'reel' : 'app'; }
+function nxThemeFor(title) { return /nex.?up/i.test(title || '') ? 'nu' : /bass|after party/i.test(title || '') ? 'bb' : /house/i.test(title || '') ? 'hs' : /mi arte/i.test(title || '') ? 'ar' : /pajama|movie night/i.test(title || '') ? 'pj' : /reel/i.test(title || '') ? 'reel' : 'app'; }
 function nxGroups(w) {
   const paid = (w.orders || []).filter(o => o.status === 'paid' && o.tickets && o.tickets.length), m = new Map();
   paid.forEach(o => {
@@ -8095,12 +8126,13 @@ function nxRenderWallet(w) {
   NXW.w = w;
   const groups = nxGroups(w);
   // Just bought? Open straight to that event's tickets.
-  if (NXW.focus) { const g = groups.find(g => nxThemeFor(g.event.title) === NXW.focus); if (g) NXW.sel = g.key; NXW.focus = null; }
+  if (NXW.focus) { const t = NXW.focusTitle, g = groups.find(g => t && g.event.title === t) || groups.find(g => nxThemeFor(g.event.title) === NXW.focus); if (g) NXW.sel = g.key; NXW.focus = NXW.focusTitle = null; }
   if (NXW.sel && !groups.some(g => g.key === NXW.sel)) NXW.sel = null;
   const one = groups.length === 1 ? groups[0] : groups.find(g => g.key === NXW.sel);
   list.innerHTML = '';
   document.getElementById('nx-tix-fine').hidden = !one;
   document.getElementById('nx-tix-add').hidden = false;
+  document.getElementById('nx-code-two').hidden = !nxCodeLeft.length || !groups.length;
   if (!groups.length) {
     nxAppEntrance();
     const pending = (w.orders || []).some(o => o.status === 'pending');
@@ -8137,7 +8169,7 @@ function nxRenderWallet(w) {
     return;
   }
   // One event: its look, its address, its tickets one at a time
-  ov.dataset.theme = { bb: 'bb', hs: 'hs', ar: 'ar', pj: 'pj', nu: 'nu', reel: 'reel' }[nxThemeFor(one.event.title)];
+  ov.dataset.theme = { bb: 'bb', hs: 'hs', ar: 'ar', pj: 'pj', nu: 'nu', reel: 'reel', app: 'app' }[nxThemeFor(one.event.title)];
   head.innerHTML = 'Your <em>Tickets</em>';
   sub.textContent = [one.event.when_text, one.event.where_text].filter(Boolean).join(' · ');
   if (groups.length > 1) {
@@ -8195,6 +8227,23 @@ function nxRenderWallet(w) {
   };
   if (live.length) { draw(); nxTick = setInterval(draw, 1000); }
 }
+// One wallet from every server's answer. A server only knows its own orders and calls the rest signed out, so an order
+// is in if any server has it. Keys no server knows (signed out, or a checkout that was never paid) are dropped, but only
+// when every server answered: one that's down must never cost someone their tickets.
+function nxMergeWallet(answers, refs, cached) {
+  const up = answers.filter(a => a.orders), live = o => o.status === 'paid' || o.status === 'pending';
+  if (!up.length) return { r: answers.find(a => !a.offline) || answers[0], kept: new Set(refs.map(x => x.order)) };
+  const orders = refs.map(x => up.flatMap(a => a.orders).find(o => o.order === x.order && live(o))).filter(Boolean);
+  const kept = new Set(orders.map(o => o.order));
+  // Only an order every server disowned is dropped. One seen as anything but signed out (refunded, expired) is settled.
+  if (up.length < answers.length) refs.forEach(x => {
+    if (kept.has(x.order) || up.some(a => a.orders.some(o => o.order === x.order && o.status !== 'signed_out'))) return;
+    kept.add(x.order);
+    const c = ((cached && cached.orders) || []).find(o => o.order === x.order);
+    if (c) orders.push(c);
+  });
+  return { r: { serverTime: up[0].serverTime, orders, partial: up.length < answers.length }, kept };
+}
 async function nxOpenTickets() {
   if (!NXW.focus) NXW.sel = null; // the general link opens the wallet home
   if (location.hash !== '#/tickets') history.replaceState(null, '', location.pathname + '#/tickets');
@@ -8215,14 +8264,13 @@ async function nxOpenTickets() {
   if (cached) nxRenderWallet(cached);
   let tries = 0;
   const load = async () => {
-    const r = await nxCall('guest-tickets', { tickets: refs });
+    const { r, kept } = nxMergeWallet(await Promise.all(Object.keys(NX_SERVERS).map(s => nxCall('guest-tickets', { tickets: refs }, s))), refs, nxWalletCache());
     if (r.offline) { if (cached) nxRenderWallet(cached); else list.innerHTML = '<div class="nx-wait">No connection. Try again when you have signal.</div>'; return; }
     if (r.error) { list.innerHTML = ''; const p = document.createElement('div'); p.className = 'nx-wait'; p.textContent = r.error; list.appendChild(p); return; }
-    // Keys the server no longer knows (signed out, or a checkout that was never paid) are dropped.
-    const keep = new Set(r.orders.filter(o => o.status === 'paid' || o.status === 'pending').map(o => o.order));
-    try { localStorage.setItem('nx_tickets', JSON.stringify(nxSaved().filter(x => keep.has(String(x).split('.')[0])))); } catch (e) {}
-    const w = { ...r, orders: r.orders.filter(o => keep.has(o.order)), fetchedAt: Date.now() };
+    try { localStorage.setItem('nx_tickets', JSON.stringify(nxSaved().filter(x => kept.has(String(x).split('.')[0])))); } catch (e) {}
+    const w = { ...r, fetchedAt: Date.now() };
     nxWalletCache(w);
+    if (!w.orders.length && w.partial) { list.innerHTML = '<div class="nx-wait">Some tickets couldn\'t be loaded. Try again in a minute.</div>'; return; }
     if (!w.orders.length) { nxSigninStep('email'); return; }
     nxRenderWallet(w);
     if (w.orders.some(o => o.status === 'pending')) {
@@ -8233,17 +8281,22 @@ async function nxOpenTickets() {
   load();
 }
 let nxSigninEmail = '';
+// Servers a code was asked from and hasn't opened yet. Each sends one only if it has tickets for that email, so a buyer
+// with tickets on both gets two emails, each code opening its own.
+let nxCodeLeft = [];
 document.getElementById('nx-signin').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, err = f.querySelector('.nx-err'), btn = f.querySelector('button');
   const email = f.email.value.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
   btn.disabled = true; btn.textContent = 'Sending…';
-  const r = await nxCall('guest-tickets', { mode: 'send-code', email });
+  const keys = Object.keys(NX_SERVERS), rs = await Promise.all(keys.map(s => nxCall('guest-tickets', { mode: 'send-code', email }, s)));
   btn.disabled = false; btn.textContent = 'Send My Code →';
-  if (r.error) { err.textContent = r.error; return; }
+  if (rs.every(r => r.error)) { err.textContent = rs[0].error; return; }
   nxSigninEmail = email;
-  document.getElementById('nx-code-p').textContent = 'If ' + email + ' has tickets, we just sent it a 6-digit code. It can take a minute; check spam too.';
+  nxCodeLeft = keys.filter((k, i) => !rs[i].error);
+  document.getElementById('nx-code-p').textContent = 'If ' + email + ' has tickets, we just sent it a 6-digit code. It can take a minute; check spam too. Two codes? Enter one, then the other.'
+    + (rs.some(r => r.error) ? ' Some tickets can\'t be reached right now; if any are missing, try again in a few minutes.' : '');
   nxSigninStep('code');
 });
 document.getElementById('nx-code').addEventListener('submit', async e => {
@@ -8252,14 +8305,16 @@ document.getElementById('nx-code').addEventListener('submit', async e => {
   const code = f.code.value.replace(/\D/g, '');
   if (code.length !== 6) { err.textContent = 'Enter the 6-digit code from your email.'; return; }
   btn.disabled = true; btn.textContent = 'Checking…';
-  const r = await nxCall('guest-tickets', { mode: 'verify-code', email: nxSigninEmail, code });
+  const rs = await Promise.all(nxCodeLeft.map(s => nxCall('guest-tickets', { mode: 'verify-code', email: nxSigninEmail, code }, s)));
   btn.disabled = false; btn.textContent = 'Open My Tickets →';
-  if (r.error) { err.textContent = r.error; return; }
-  (r.tickets || []).forEach(t => nxSave(t.order + '.' + t.key));
+  if (!rs.some(r => r.tickets)) { const r = rs.find(x => !x.offline) || rs[0]; err.textContent = (r && r.error) || 'Please send a new code.'; return; }
+  rs.forEach(r => (r.tickets || []).forEach(t => nxSave(t.order + '.' + t.key)));
+  nxCodeLeft = nxCodeLeft.filter((s, i) => !rs[i].tickets);
   f.reset();
   nxOpenTickets();
 });
 document.getElementById('nx-code-again').addEventListener('click', () => nxSigninStep('email'));
+document.getElementById('nx-code-two').addEventListener('click', () => { clearInterval(nxTick); document.getElementById('nx-tix-list').innerHTML = ''; nxSigninStep('code'); });
 document.getElementById('nx-tix-add').addEventListener('click', () => { clearInterval(nxTick); nxSigninStep('email'); });
 
 /* ── Door scanner: nexusglobal.info/#/door (staff only, PIN-protected) ── */
@@ -8271,13 +8326,23 @@ function nxDoorResult(ok, text) {
   clearTimeout(el._t); el._t = setTimeout(() => { el.className = 'nx-result'; el.textContent = 'Point the camera at a ticket'; }, 3500);
 }
 async function nxDoorStats() {
-  const s = await nxCall('door-check-in', { pin: nxPin, event: NX.event, mode: 'stats' });
+  // The selling server checks the PIN; one holding earlier tickets adds its count.
+  const [s, ...more] = await Promise.all(nxServers(NX.event).map(k => nxCall('door-check-in', { pin: nxPin, event: NX.event, mode: 'stats' }, k)));
+  if (!s.error) more.forEach(m => { if (!m.error) { s.in += m.in; s.expected += m.expected; } });
   if (!s.error) document.getElementById('nx-door-stats').textContent = s.in + ' / ' + s.expected + ' in';
   return s;
 }
 async function nxAdmit(body) {
   nxBusy = true;
-  const r = await nxCall('door-check-in', { pin: nxPin, event: NX.event, ...body });
+  const { server, ...b } = body, ask = k => nxCall('door-check-in', { pin: nxPin, event: NX.event, ...b }, k);
+  const [first, ...more] = server ? [server] : nxServers(NX.event);
+  let r = await ask(first);
+  // Not on the selling server's list: it may be a ticket from before the event moved.
+  for (const k of more) {
+    if (r.error || r.reason !== 'Ticket not found') break;
+    const m = await ask(k);
+    r = m.error ? { ok: false, reason: 'Not found, and earlier tickets couldn’t be checked. Search by name or try again' } : m;
+  }
   nxBusy = false;
   if (r.error) nxDoorResult(false, r.error);
   else if (r.ok) nxDoorResult(true, '✓ ' + r.name + ' · ' + r.tier);
@@ -8310,7 +8375,9 @@ async function nxStartCamera() {
   tick();
 }
 function nxStopCamera() { if (nxStream) { nxStream.getTracks().forEach(t => t.stop()); nxStream = null; } }
-function nxOpenDoor(key) {
+async function nxOpenDoor(key) {
+  // An event that came from the feed isn't known until the feed loads
+  if (key && !Object.values(NX_EVENTS).some(e => e.key === key)) await Promise.race([NX_FEED.ready, new Promise(r => setTimeout(r, 4000))]);
   const slugs = Object.keys(NX_EVENTS);
   const upcoming = s => Date.now() < Date.parse(NX_EVENTS[s].ends);
   // #/door/<key> picks that series' next show (REELFilms has more than one); no key = the next event coming up
@@ -8342,18 +8409,22 @@ document.getElementById('nx-find').addEventListener('input', e => {
   const q = e.target.value.trim(), list = document.getElementById('nx-find-list');
   if (q.length < 2) { list.innerHTML = ''; return; }
   nxFindT = setTimeout(async () => {
-    const r = await nxCall('door-check-in', { pin: nxPin, event: NX.event, query: q });
+    const keys = nxServers(NX.event), rs = await Promise.all(keys.map(k => nxCall('door-check-in', { pin: nxPin, event: NX.event, query: q }, k)));
+    if (document.getElementById('nx-find').value.trim() !== q) return; // they kept typing
     list.innerHTML = '';
-    (r.results || []).forEach(m => {
+    const found = rs.flatMap((r, i) => (r.results || []).map(m => ({ ...m, server: keys[i] })));
+    const missed = rs.find(r => r.error);
+    if (missed && found.length) { const p = document.createElement('div'); p.className = 'nx-small'; p.textContent = 'Some tickets couldn’t be checked: ' + missed.error; list.appendChild(p); }
+    found.forEach(m => {
       const row = document.createElement('div'); row.className = 'nx-hit';
-      const info = document.createElement('div'); info.textContent = m.name + ' · ' + m.tier + (m.pin ? ' · #' + m.pin : '') + (m.email ? ' · ' + m.email : '');
+      const info = document.createElement('div'); info.textContent = m.name + (m.with ? ' (with ' + m.with + ')' : '') + ' · ' + m.tier + (m.source === 'app' ? ' · bought in the app' : '') + (m.pin ? ' · #' + m.pin : '') + (m.email ? ' · ' + m.email : '');
       const b = document.createElement('button'); b.type = 'button';
       b.textContent = m.status === 'used' ? 'In' : m.status === 'refunded' ? 'Refunded' : 'Admit';
       b.disabled = m.status !== 'valid';
-      b.onclick = async () => { const res = await nxAdmit({ ticketId: m.ticketId }); if (res.ok || res.reason) { b.textContent = 'In'; b.disabled = true; } };
+      b.onclick = async () => { const res = await nxAdmit({ ticketId: m.ticketId, server: m.server }); if (res.ok || res.reason) { b.textContent = 'In'; b.disabled = true; } };
       row.append(info, b); list.appendChild(row);
     });
-    if (!(r.results || []).length) list.textContent = r.error || 'No match';
+    if (!found.length) list.textContent = missed ? missed.error : 'No match';
   }, 300);
 });
 document.getElementById('nx-door-find').addEventListener('submit', e => e.preventDefault());
@@ -8365,7 +8436,9 @@ document.querySelectorAll('.nx-ov [data-nx-close]').forEach(b => b.addEventListe
   if (ov.id === 'nx-door') nxStopCamera();
   if (ov.id === 'nx-tix') { clearTimeout(nxPoll); clearInterval(nxTick); }
   ov.hidden = true;
-  if (ov.id !== 'nx-box') { history.replaceState(null, '', location.pathname + (NX_EVENTS[NX.event] || NX_EVENTS['reelfilms-dec-2026']).back); openRoute(); }
+  if (ov.id === 'nx-box' && (NX_EVENTS[NX.event] || {}).feed) nxOpenEvents(NX.event);
+  if (ov.id === 'nx-events') { history.replaceState(null, '', location.pathname + '#/home'); openRoute(); }
+  else if (ov.id !== 'nx-box') { history.replaceState(null, '', location.pathname + (NX_EVENTS[NX.event] || NX_EVENTS['reelfilms-dec-2026']).back); openRoute(); }
 }));
 /* ── Nexus account: free, email code, no password. The same Supabase login the Nexus app uses. ── */
 function nxSupa() {
@@ -8428,7 +8501,9 @@ document.getElementById('nx-acct-name').addEventListener('submit', async e => {
 // Signed in: pull every ticket bought with the account's email onto this device.
 async function nxAccountTickets() {
   const sess = await nxSession(); if (!sess) return false;
-  const r = await nxCall('guest-tickets', { mode: 'account', accessToken: sess.access_token });
+  // Website accounts are on the website's project, so they open its tickets. Tickets on the app's server open with the
+  // email code; that server doesn't accept another project's sign-in.
+  const r = await nxCall('guest-tickets', { mode: 'account', accessToken: sess.access_token }, 'web');
   (r.tickets || []).forEach(t => nxSave(t.order + '.' + t.key));
   return !r.error;
 }
@@ -8458,13 +8533,13 @@ async function pjLoad() {
   const buy = document.getElementById('pj-buy'), set = (id, t) => { document.getElementById(id).textContent = t; };
   const q = await nxCall('create-guest-checkout', { mode: 'quote', event: 'movie-night-2026' });
   if (q.offline || q.error || !q.tier) {
-    if (q.onSale === false) { set('pj-price', 'Sold Out'); set('pj-price-d', 'All 34 seats are taken. See you at the movies!'); buy.remove(); return; }
+    if (q.onSale === false) { set('pj-price', 'Sold Out'); set('pj-price-d', 'Every seat is taken. See you at the movies!'); buy.remove(); return; }
     buy.textContent = 'Tickets coming soon ✦'; buy.onclick = () => window.open('https://www.instagram.com/n3xus.now/', '_blank', 'noopener'); return;
   }
   NX.quotes['movie-night-2026'] = q;
   set('pj-tier', 'Tickets · ' + q.tier.name);
   set('pj-price', nxMoney2(q.allInCents));
-  // Only 34 seats: show how many are left
+  // A small room: show how many seats are left, across the app and the website
   const seats = q.left === null || q.left === undefined ? '' : q.left <= 10 ? ' Only ' + q.left + (q.left === 1 ? ' seat' : ' seats') + ' left!' : ' ' + q.left + ' seats left.';
   set('pj-price-d', 'All-in, fees included. Your seat for the screening and the pajama party. Up to 4 per person.' + seats);
   buy.textContent = 'Get Tickets ✦';
@@ -8507,11 +8582,92 @@ document.getElementById('ar-share').addEventListener('click', async () => {
   const data = { title: 'Mi Arte es Resistencia · Dec 12', text: 'An Afro-Latin Jazz Night · Sat, Dec 12, 5–9 PM · 195 Virginia Ave, San Ysidro. Tickets $10, all proceeds to families affected by ICE.', url: 'https://nexusglobal.info/miarte' };
   try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); document.getElementById('ar-share').textContent = 'Link copied ✓'; } } catch (e) {}
 });
+/* ── Events feed: what the Nexus app's server lists for the website ──
+   An event made once there shows here and in the app, each with its own switch (show_on_website, show_in_app).
+   Events with their own page keep it; the rest get a globe on the home screen and a card at #/events.
+   If the feed can't be reached the site works as it does without it. */
+const NX_FEED = { list: null, ready: null };
+const nxEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nxDay = (iso, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+// The home screen's events, soonest first: pages built here (unless the feed no longer lists one that sells there), then the rest.
+function nxHomeEvents(pages, feed) {
+  const bySlug = new Map(feed.map(e => [e.slug, e]));
+  const own = pages.filter(f => nxServers(f.slug)[0] !== 'app' || bySlug.has(f.slug));
+  const extra = feed.filter(e => !NX_EVENTS[e.slug] || NX_EVENTS[e.slug].feed).map(e => {
+    const title = e.title.length > 20 ? e.title.slice(0, 19).trim() + '…' : e.title, price = e.state === 'on_sale' ? nxMoney(e.all_in_cents) : '';
+    return { slug: nxEsc(e.slug), href: '#/events/' + encodeURIComponent(e.slug), ends: e.starts_on + 'T23:59:00-08:00',
+      k: nxDay(e.starts_on, { weekday: 'short' }) + ' · ' + nxDay(e.starts_on, { month: 'short', day: 'numeric' }), t: nxEsc(title), s: nxEsc((e.badge || '').slice(0, 22)),
+      pill: nxEsc(title) + (price ? ' · ' + price : ''), cta2: price ? 'Tickets ' + price : e.state === 'sold_out' ? 'Sold out' : 'Details',
+      colors: ['#3E4A26', '#C5F37C', '#F2EEE4'], grad: '#1F2613', ink: '#F2EEE4', cta: ['#C5F37C', '#1F201C'], ring: '#C5F37C' };
+  });
+  return [...own, ...extra].sort((a, b) => Date.parse(a.ends) - Date.parse(b.ends)).slice(0, 3);
+}
+async function nxLoadFeed() {
+  let list;
+  try {
+    const r = await fetch(NX_SERVERS.app.url + '/rest/v1/rpc/website_events', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: NX_SERVERS.app.key }, body: '{}' });
+    list = r.ok ? await r.json() : null;
+  } catch (e) {}
+  if (!Array.isArray(list)) return;
+  NX_FEED.list = list.filter(e => e && /^[a-z0-9-]+$/.test(e.slug) && /^\d{4}-\d\d-\d\d$/.test(e.starts_on));
+  NX_FEED.list.forEach(e => {
+    if (!NX_EVENTS[e.slug]) NX_EVENTS[e.slug] = { feed: true, server: 'app', key: e.slug, theme: 'app', h: nxEsc(e.title), sub: [e.when, e.where].filter(Boolean).join(' · '),
+      door: e.title + ' · ' + nxDay(e.starts_on, { month: 'short', day: 'numeric' }), back: '#/events', ends: new Date(Date.parse(e.starts_on + 'T12:00:00Z') + 24 * 36e5).toISOString() };
+  });
+  const next = nxHomeEvents(FEATURE_PAGES, NX_FEED.list);
+  if (next.map(f => f.slug).join() !== FEATURES.map(f => f.slug).join()) {
+    FEATURES = next; FEATURE_ON = next.length > 0;
+    document.body.classList.toggle('has-feature', FEATURE_ON);
+    buildGlobes(); window.dispatchEvent(new Event('resize'));
+  }
+}
+NX_FEED.ready = nxLoadFeed();
+async function nxOpenEvents(slug) {
+  nxShow('nx-events');
+  document.title = 'Events · Nexus San Diego';
+  const list = document.getElementById('nx-events-list');
+  list.innerHTML = '<div class="nx-wait">Loading events…</div>';
+  await NX_FEED.ready;
+  list.innerHTML = '';
+  const el = (tag, cls, text, to) => { const d = document.createElement(tag); d.className = cls; d.textContent = text; (to || list).appendChild(d); return d; };
+  const own = FEATURE_PAGES.filter(f => nxServers(f.slug)[0] !== 'app' || !NX_FEED.list || NX_FEED.list.some(e => e.slug === f.slug));
+  const cards = [...own.map(f => ({ at: Date.parse(f.ends), slug: f.slug, page: f })),
+    ...(NX_FEED.list || []).filter(e => !own.some(f => f.slug === e.slug)).map(e => ({ at: Date.parse(e.starts_on + 'T23:59:00-08:00'), slug: e.slug, e }))].sort((a, b) => a.at - b.at);
+  if (!cards.length) el('div', 'nx-wait', 'Nothing on sale right now. Follow @n3xus.now for the next one.');
+  for (const c of cards) {
+    const card = el('article', 'nx-evt', '');
+    if (c.page) {
+      const a = NX_EVENTS[c.slug];
+      el('div', 'nx-k', c.page.t + ' ' + c.page.s, card); el('p', 'nx-small', a ? a.sub : c.page.k, card);
+      const go = el('a', 'nx-btn', 'See the event →', card); go.href = c.page.href;
+      go.addEventListener('click', ev => { ev.preventDefault(); nxHide('nx-events'); history.pushState(null, '', c.page.href); openRoute(); });
+      continue;
+    }
+    el('div', 'nx-k', c.e.title, card); el('p', 'nx-small', [c.e.when, c.e.where].filter(Boolean).join(' · '), card);
+    if (c.e.about) el('p', 'nx-evt-about', c.e.about, card);
+    const note = { app: 'RSVP in the Nexus app', soon: 'Tickets go on sale soon', sold_out: 'Sold out', closed: 'Online sales have ended' }[c.e.state];
+    if (note) { el('p', 'nx-evt-note', note, card); }
+    else {
+      el('p', 'nx-evt-note', nxMoney(c.e.all_in_cents) + ', fees included' + (c.e.left != null && c.e.left <= 10 ? ' · ' + c.e.left + ' left' : ''), card);
+      const go = el('button', 'nx-btn', 'Get Tickets →', card); go.type = 'button';
+      go.addEventListener('click', async () => {
+        go.disabled = true; go.textContent = 'One moment…';
+        const q = await nxCall('create-guest-checkout', { mode: 'quote', event: c.slug });
+        go.disabled = false; go.textContent = 'Get Tickets →';
+        if (q.error || !q.tier) { go.textContent = q.offline ? 'Try again →' : 'Not on sale'; go.disabled = !q.offline; return; }
+        NX.quotes[c.slug] = q; nxHide('nx-events'); nxOpenBox(c.slug);
+      });
+    }
+    if (c.slug === slug) { card.classList.add('is-on'); card.scrollIntoView({ block: 'center' }); }
+  }
+}
 function nxFromHash() {
   const h = location.hash;
   // Old-style links from before tickets needed this device or an email code: remember the order, open the wallet.
   if (h.startsWith('#/ticket/')) { nxSave(h.slice(9)); nxOpenTickets(); return true; }
   if (h === '#/tickets') { nxOpenTickets(); return true; }
+  if (h === '#/events' || h.startsWith('#/events/')) { nxOpenEvents(h.slice(9)); return true; }
+  nxHide('nx-events');
   if (h === '#/account') { nxOpenAccount(); return true; }
   if (h === '#/door' || h.startsWith('#/door/')) { nxOpenDoor(h.slice(7)); return true; }
   return false;
@@ -8556,7 +8712,7 @@ nxLoadHP();
       name, email, phone, smsConsent: form.sms.checked,
       platform: form.platform.value, medium: form.medium.value, source, company: form.company.value,
     };
-    let res = await nxCall('join-waitlist', signup);
+    let res = await nxCall('join-waitlist', signup, 'web');
     // Before the waitlist server is live (or if it's down), keep the sign-up in the website's
     // form inbox (Supabase "submissions", form_type app_waitlist) so nobody is lost.
     if (res.offline || res.error === 'Something went wrong. Please try again.') {
@@ -9198,7 +9354,7 @@ window.addEventListener('popstate', openRoute);
   if (location.hash.length > 2) return;
   const path = location.pathname.replace(/\/(index\.html)?$/, '').replace(/^\//, '').toLowerCase();
   if (!path) return;
-  const SHORT = { 'tickets': 'tickets', 'wallet': 'tickets', 'mytickets': 'tickets', 'afterparty': 'music/nexus-live/tickets',
+  const SHORT = { 'events': 'events', 'tickets': 'tickets', 'wallet': 'tickets', 'mytickets': 'tickets', 'afterparty': 'music/nexus-live/tickets',
                   'after-party': 'music/nexus-live/tickets', 'bassandbars': 'music/nexus-live/tickets',
                   'bass-and-bars': 'music/nexus-live/tickets',
                   'houseparty': 'music/house-party', 'house-party': 'music/house-party',

@@ -184,6 +184,39 @@ async function load() {
   if (!r.ok) throw new Error(j.message || 'load');
   return j;
 }
+// Events that moved to the Nexus app's server, with their sales in the app and on the website. Same master passcode.
+const APP_API = 'https://valeivzqquetjjhspgjk.supabase.co/rest/v1/rpc/ticket_sales_dashboard';
+const APP_KEY = 'sb_publishable_ZIsURGGqpS25wk8PO0jx7Q_b6y6r3Gi';
+async function loadApp() {
+  try {
+    const r = await fetch(APP_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: APP_KEY }, body: JSON.stringify({ passcode: pass }) });
+    const j = await r.json();
+    return r.ok && Array.isArray(j.events) ? j.events : null;
+  } catch (e) { return null; }
+}
+// One list of events. An event on both servers (some tickets sold before it moved) becomes one row.
+function mergeEvents(old, app) {
+  const noFunnel = { visitors: 0, event_page_visitors: 0, ticket_page_visitors: 0, buy_clicks: 0, payment_opened: 0, paid_orders: 0 };
+  const sum = (a, b, k, f) => { const m = {}; [...a, ...b].forEach(x => { m[x[k]] = m[x[k]] || { ...x, ...Object.fromEntries(f.map(n => [n, 0])) }; f.forEach(n => { m[x[k]][n] += Number(x[n] || 0); }); }); return Object.values(m); };
+  const out = new Map(old.map(e => [e.slug, e]));
+  app.forEach(e => {
+    const o = out.get(e.slug);
+    if (!o) { out.set(e.slug, { ...e, funnel: { ...noFunnel, paid_orders: e.orders_paid } }); return; }
+    const n = { ...e };
+    ['tickets_sold', 'orders_paid', 'gross_cents', 'ticket_cents', 'fee_cents', 'checkouts_started', 'checkouts_expired', 'checkouts_stuck', 'checked_in'].forEach(k => { n[k] = Number(e[k] || 0) + Number(o[k] || 0); });
+    n.by_day = sum(o.by_day || [], e.by_day || [], 'day', ['tickets', 'cents']).sort((a, b) => a.day < b.day ? -1 : 1);
+    n.by_tier = sum(o.by_tier || [], e.by_tier || [], 'tier', ['tickets', 'cents']);
+    n.by_source = { ...o.by_source }; Object.entries(e.by_source || {}).forEach(([k, v]) => { n.by_source[k] = Number(n.by_source[k] || 0) + Number(v); });
+    n.recent_orders = [...(e.recent_orders || []), ...(o.recent_orders || [])].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 50);
+    n.funnel = { ...noFunnel, ...o.funnel, paid_orders: n.orders_paid };
+    out.set(e.slug, n);
+  });
+  return [...out.values()].sort((a, b) => String(b.starts_on || '').localeCompare(String(a.starts_on || '')));
+}
+async function loadAll() {
+  const [old, app] = await Promise.all([load(), loadApp()]);
+  return { ...old, events: mergeEvents(old.events || [], app || []), appDown: !app };
+}
 async function loadMembers() {
   const r = await fetch(API.replace('sales_dashboard', 'members_dashboard'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ passcode: pass }) });
   return r.ok ? r.json() : null;
@@ -235,13 +268,13 @@ function renderBehavior(b) {
 async function open() {
   $('gate-err').textContent = '';
   try {
-    data = await load();
+    data = await loadAll();
     try { sessionStorage.setItem('nx_dash', pass); } catch (e) {}
     $('gate').hidden = true; $('app').hidden = false;
     render();
     loadBehavior().then(renderBehavior).catch(() => {});
     loadMembers().then(renderMembers).catch(() => {});
-    clearInterval(timer); timer = setInterval(async () => { try { data = await load(); render(); renderBehavior(await loadBehavior()); } catch (e) {} }, 60000);
+    clearInterval(timer); timer = setInterval(async () => { try { data = await loadAll(); render(); renderBehavior(await loadBehavior()); } catch (e) {} }, 60000);
   } catch (e) {
     $('gate').hidden = false; $('app').hidden = true;
     $('gate-err').textContent = e.message === 'pass' ? 'That passcode isn’t right.'
@@ -264,6 +297,7 @@ function render() {
   const stuck = evs.reduce((a, e) => a + e.checkouts_stuck, 0);
   if (stuck) h.push(['bad', '!', stuck + ' checkout' + (stuck > 1 ? 's' : '') + ' never confirmed by Stripe',
     'These buyers reached payment but our server never heard back. If they say they paid, the Stripe webhook isn’t reaching Nexus: in Stripe, open Developers → Webhooks and check the endpoint ending in <code>/functions/v1/stripe-webhook</code> shows successful deliveries. Matching Stripe sessions are listed under Recent orders.']);
+  if (data.appDown) h.push(['warn', '?', 'Sales on the Nexus app’s server couldn’t be loaded', 'Events that moved there, like Movie Night, are missing from the numbers below. If this stays, the app project’s master passcode may be different from this one.']);
   if (!data.traffic.page_views_30d) h.push(['warn', '?', 'No website visits recorded yet', 'Tracking starts the moment the new site code is live. If this stays empty after visiting nexusglobal.info, the tracking SQL hasn’t been run.']);
   if (!stuck && evs.some(e => e.orders_paid)) h.push(['good', '✓', 'Payments are flowing', 'Every checkout that reached Stripe in the last 30 minutes+ has been confirmed.']);
   $('health').innerHTML = h.map(([k, i, t, d]) => `<div class="alert ${k}"><i>${i}</i><div><b>${t}</b>${d}</div></div>`).join('');
