@@ -6899,7 +6899,7 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
       <div class="nx-row">
         <div>
           <div class="nx-k" id="nx-tier-name">Early Bird</div>
-          <div class="nx-small" id="nx-tier-note">$20 ticket + $1.59 fee each</div>
+          <div class="nx-small" id="nx-tier-note">Fees included</div>
         </div>
         <div class="nx-qty" role="group" aria-label="Number of tickets">
           <button type="button" data-qty="-1" aria-label="One fewer">−</button>
@@ -7779,8 +7779,8 @@ async function nxLoadQuote() {
   NX.quotes['reelfilms-dec-2026'] = q;
   set('reel-tier', 'Tickets · ' + q.tier.name);
   set('reel-price', nxMoney2(q.allInCents));
-  let d = nxMoney(q.unitCents) + ' ticket + ' + nxMoney2(q.feeCents) + ' fee.';
-  if (q.next) d += ' ' + q.tier.name + ' through ' + new Date(Date.parse(q.next.from) - 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' }) + ', then $' + q.next.price + ' + fee.';
+  let d = 'All-in, fees included.';
+  if (q.next) d += ' ' + q.tier.name + ' through ' + new Date(Date.parse(q.next.from) - 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' }) + '.';
   set('reel-price-d', d);
   if (q.tier.until) {
     // The last moment the price applies, shown as a day in San Diego: "ends Friday, Nov 6"
@@ -7811,7 +7811,7 @@ function nxRenderQty() {
   const isGift = NX.event === 'mi-arte-2026';
   document.getElementById('nx-tier-note').textContent = isGift
     ? nxMoney(q.allInCents) + ' each · all proceeds to families affected by ICE'
-    : nxMoney(q.unitCents) + ' ticket + ' + nxMoney2(q.feeCents) + ' fee each';
+    : nxMoney2(q.allInCents) + ' each, fees included';
   document.querySelector('#nx-box .nx-final b').textContent = isGift ? 'All sales are final. Tickets are non-refundable.' : 'All sales are final. Tickets are non-refundable.';
   document.getElementById('nx-total').textContent = nxMoney2(q.allInCents * nxQty);
   document.querySelector('[data-qty="-1"]').disabled = nxQty <= 1;
@@ -7918,9 +7918,9 @@ function nxShowBB(q) {
   const set = (id, t) => { document.getElementById(id).textContent = t; };
   set('bb-tier', 'Tickets · ' + q.tier.name);
   set('bb-price', nxMoney2(q.allInCents));
-  let d = nxMoney(q.unitCents) + ' ticket + ' + nxMoney2(q.feeCents) + ' fee.';
-  if (q.left !== null && q.after) d += ' Early bird price, then ' + nxMoney(q.after.price * 100) + ' + fee.';
-  else if (q.next) d += ' Goes up to $' + q.next.price + ' + fee on ' + new Date(q.next.from).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' }) + '.';
+  let d = 'All-in, fees included.';
+  if (q.left !== null && q.after) d += ' Early bird price.';
+  else if (q.next) d += ' Price goes up on ' + new Date(q.next.from).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' }) + '.';
   else if (q.tier.until) d += ' Online sales close at ' + new Date(q.tier.until).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) + '. $30 at the door.';
   set('bb-price-d', d);
   set('bb-left', '');
@@ -7984,7 +7984,7 @@ async function nxLoadHP() {
   NX.quotes['house-party-amg'] = q;
   set('hp-tier', 'Tickets · ' + q.tier.name);
   set('hp-price', nxMoney2(q.allInCents));
-  set('hp-price-d', nxMoney(q.unitCents) + ' ticket + ' + nxMoney2(q.feeCents) + ' fee.' + (q.left !== null ? ' ' + q.left + ' spots left.' : '') + ' Up to 4 per person.');
+  set('hp-price-d', 'All-in, fees included.' + (q.left !== null ? ' ' + q.left + ' spots left.' : '') + ' Up to 4 per person.');
   const pt = { timeZone: 'America/Los_Angeles' };
   if (q.event && q.event.when) document.getElementById('hp-when').innerHTML = '<b>' + q.event.when.replace(/[<&]/g, '') + '</b>';
   if (q.secretLocation) {
