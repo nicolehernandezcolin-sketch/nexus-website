@@ -7717,7 +7717,8 @@ document.addEventListener('click', e => {
   const VIEW = { '#bb-tickets': 'After party: ticket card', '.bb-lineup': 'After party: lineup', '.bb-night': 'After party: the night',
     '.bb-sponsors': 'After party: sponsors', '.bb-info': 'After party: good to know', '#hp-tickets': 'House Show: ticket card',
     '.hp-steps': 'House Show: how it works', '.hp-faq': 'House Show: FAQ', '#feat-moon': 'Home: event globes', '#feat-pills': 'Home: ticket buttons',
-    '.artist-grid': 'Music: artist grid', '#film-reel': 'Film: REELFilms' };
+    '.artist-grid': 'Music: artist grid', '#film-reel': 'Film: REELFilms', '#pj-tickets': 'Movie Night: ticket card',
+    '.pj-stills': 'Movie Night: the film', '.pj-cozy': 'Movie Night: the night', '.pj-flyer-link': 'Movie Night: flyer' };
   const seen = {}, timers = new Map();
   const io = new IntersectionObserver(es => es.forEach(en => {
     const name = en.target.dataset.trackView;
