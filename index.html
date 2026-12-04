@@ -7727,6 +7727,19 @@ const nxMoney2 = c => '$' + (c / 100).toFixed(2);
 // Every event sells through Nexus's own Supabase project (NX.fn). REELFilms (Nov 14) sold on the
 // earlier server, so its tickets are still looked up there.
 const NX_FN_BY_EVENT = { 'reelfilms-2026': 'https://valeivzqquetjjhspgjk.supabase.co/functions/v1/' };
+// The Nexus app's ticket server. Movie Night's last 10 seats sell there (the website's 24 are gone),
+// so the Movie Night page sells them through /buy, and My Tickets asks it too.
+const NX_APP_FN = 'https://valeivzqquetjjhspgjk.supabase.co/functions/v1/';
+async function nxAppCall(name, body) {
+  try {
+    const r = await fetch(NX_APP_FN + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok && !data.error) data.error = 'Something went wrong. Please try again.';
+    return data;
+  } catch (e) {
+    return { error: "Couldn't reach the box office.", offline: true };
+  }
+}
 async function nxCall(name, body) {
   const ev = (body && body.event) || NX.event;
   try {
@@ -8233,9 +8246,19 @@ async function nxOpenTickets() {
     const r = await nxCall('guest-tickets', { tickets: refs });
     if (r.offline) { if (cached) nxRenderWallet(cached); else list.innerHTML = '<div class="nx-wait">No connection. Try again when you have signal.</div>'; return; }
     if (r.error) { list.innerHTML = ''; const p = document.createElement('div'); p.className = 'nx-wait'; p.textContent = r.error; list.appendChild(p); return; }
-    // Keys the server no longer knows (signed out, or a checkout that was never paid) are dropped.
+    // Tickets bought on the app's ticket server (Movie Night's last seats) live there: ask it for
+    // any keys this server didn't know, so they show here too.
+    const known = new Set(r.orders.map(o => o.order));
+    const rest = refs.filter(x => !known.has(x.order));
+    const unsure = new Set();
+    if (rest.length) {
+      const a = await nxAppCall('guest-tickets', { tickets: rest });
+      if (a && Array.isArray(a.orders)) r.orders = [...r.orders, ...a.orders];
+      else rest.forEach(x => unsure.add(x.order)); // couldn't check: keep those keys
+    }
+    // Keys neither server knows (signed out, or a checkout that was never paid) are dropped.
     const keep = new Set(r.orders.filter(o => o.status === 'paid' || o.status === 'pending').map(o => o.order));
-    try { localStorage.setItem('nx_tickets', JSON.stringify(nxSaved().filter(x => keep.has(String(x).split('.')[0])))); } catch (e) {}
+    try { localStorage.setItem('nx_tickets', JSON.stringify(nxSaved().filter(x => { const o = String(x).split('.')[0]; return keep.has(o) || unsure.has(o); }))); } catch (e) {}
     const w = { ...r, orders: r.orders.filter(o => keep.has(o.order)), fetchedAt: Date.now() };
     nxWalletCache(w);
     if (!w.orders.length) { nxSigninStep('email'); return; }
@@ -8471,7 +8494,13 @@ document.getElementById('ar-call-share').addEventListener('click', async e => {
 })();
 async function pjLoad() {
   const buy = document.getElementById('pj-buy'), set = (id, t) => { document.getElementById(id).textContent = t; };
-  const q = await nxCall('create-guest-checkout', { mode: 'quote', event: 'movie-night-2026' });
+  let q = await nxCall('create-guest-checkout', { mode: 'quote', event: 'movie-night-2026' });
+  // The website's seats are gone, but the app's ticket server still has seats: sell those.
+  let viaApp = false;
+  if (q.onSale === false) {
+    const a = await nxAppCall('create-guest-checkout', { mode: 'quote', event: 'movie-night-2026' });
+    if (a && a.onSale && a.tier && !(typeof a.left === 'number' && a.left <= 0)) { q = a; viaApp = true; }
+  }
   if (q.offline || q.error || !q.tier) {
     if (q.onSale === false) { set('pj-price', 'Sold Out'); set('pj-price-d', 'All 34 seats are taken. See you at the movies!'); buy.remove(); return; }
     buy.textContent = 'Tickets coming soon ✦'; buy.onclick = () => window.open('https://www.instagram.com/n3xus.now/', '_blank', 'noopener'); return;
@@ -8483,7 +8512,10 @@ async function pjLoad() {
   const seats = q.left === null || q.left === undefined ? '' : q.left <= 10 ? ' Only ' + q.left + (q.left === 1 ? ' seat' : ' seats') + ' left!' : ' ' + q.left + ' seats left.';
   set('pj-price-d', 'All-in, fees included. Your seat for the screening and the pajama party. Up to 4 per person.' + seats);
   buy.textContent = 'Get Tickets ✦';
-  buy.onclick = () => nxOpenBox('movie-night-2026');
+  if (viaApp) {
+    const ref = new URLSearchParams(location.search).get('r');
+    buy.onclick = () => { location.href = '/buy/?e=movie-night-2026' + (ref ? '&r=' + encodeURIComponent(ref) : ''); };
+  } else buy.onclick = () => nxOpenBox('movie-night-2026');
 }
 document.getElementById('pj-mine').addEventListener('click', () => { NX.event = 'movie-night-2026'; NXW.focus = 'pj'; nxOpenTickets(); });
 pjLoad();
