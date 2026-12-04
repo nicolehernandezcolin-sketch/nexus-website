@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call for Vendors · Mi Arte es Resistencia · Nexus</title>
+<meta name="description" content="Call for local vendors: Mi Arte es Resistencia, An Afro-Latin Jazz Night at KLK Border, San Ysidro. Saturday, December 12, 5–9 PM.">
+<meta property="og:title" content="Call for Vendors · Mi Arte es Resistencia">
+<meta property="og:description" content="Local vendors: join us at KLK Border, San Ysidro. Saturday, December 12, 5–9 PM. No vendor fee. Submit by December 7.">
+<meta property="og:image" content="https://nexusglobal.info/images/mi-arte/call-for-vendors-2.jpg">
+<meta property="og:url" content="https://nexusglobal.info/vendors/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nexusglobal.info/vendors/">
+<link rel="icon" href="/favicon-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;900&family=Unbounded:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#007f5f;--teal:#24615a;--red:#d2271f;--gold:#f9ab1a;--cream:#f3ead8;--ink:#111;--wire:#8fb5a6;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#111;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;}
+/* Barbed wire around the sheet, as on the flyers */
+.sheet{position:relative;max-width:1160px;margin:0 auto;background:var(--green);padding:44px 40px 56px;min-height:100vh;}
+.wire{position:absolute;pointer-events:none;background-repeat:repeat;}
+.wire.t,.wire.b{left:0;right:0;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' fill='none' stroke='%238fb5a6' stroke-width='2.4'%3E%3Cpath d='M0 13Q30 5 60 13T120 13M0 13Q30 21 60 13T120 13M50 2L68 24M66 3L54 25M44 8L76 18'/%3E%3C/svg%3E");}
+.wire.l,.wire.r{top:0;bottom:0;width:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='120' fill='none' stroke='%238fb5a6' stroke-width='2.4'%3E%3Cpath d='M13 0Q5 30 13 60T13 120M13 0Q21 30 13 60T13 120M2 50L24 68M3 66L25 54M8 44L18 76'/%3E%3C/svg%3E");}
+.wire.t{top:0}.wire.b{bottom:0}.wire.l{left:0}.wire.r{right:0}
+.top{display:flex;justify-content:space-between;margin-bottom:20px;font-weight:700;font-size:.9rem;}
+.top a{color:#fff;padding:.5rem 0}
+header{text-align:center;margin-bottom:30px;}
+.star{width:34px;height:34px;fill:var(--ink);flex:none}
+.star.s{width:20px;height:20px}
+.mi{display:flex;justify-content:center;align-items:center;gap:16px;}
+.mi b{font:900 clamp(2rem,6vw,3.6rem)/1 'Grenze Gotisch',Georgia,serif;color:var(--red);paint-order:stroke fill;-webkit-text-stroke:6px #111;}
+h1{font:900 clamp(1.75rem,6.6vw,4.4rem)/1.05 Unbounded,'Arial Black',sans-serif;color:var(--ink);text-transform:uppercase;margin:14px 0 12px;}
+.jazz{font:700 clamp(1.5rem,4vw,2.1rem)/1.1 'Grenze Gotisch',Georgia,serif;color:#ffc455;margin:0;}
+.when{font-weight:700;margin:.4rem 0 0;}
+.due{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.6rem 1rem;margin:16px 0 0;}
+.grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start;}
+.flyers{display:grid;gap:20px;}
+.flyers img{width:100%;height:auto;display:block;}
+.why{background:var(--teal);border-radius:18px;padding:18px 20px;margin:0 0 22px;}
+.why b{font:900 1rem Unbounded,'Arial Black',sans-serif;color:#ffc455;text-transform:uppercase;}
+.why p{margin:.5rem 0 0;}
+.why .ppl{font:900 .82rem/1.4 Unbounded,'Arial Black',sans-serif;text-transform:uppercase;}
+form{display:grid;gap:14px;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+label,legend{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem;padding:0;}
+label small,legend small{font-weight:400;font-size:.85rem;}
+input,textarea,select{font:inherit;width:100%;padding:.8rem .9rem;background:var(--cream);color:var(--ink);border:3px solid #111;border-radius:0;}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px;}
+[aria-invalid=true]{border-color:#b00d06;box-shadow:0 0 0 3px #ffd5d1;}
+fieldset{border:0;margin:0;padding:0;min-width:0;}
+.checks{display:flex;flex-wrap:wrap;gap:8px;}
+.checks label{display:flex;gap:8px;align-items:center;background:var(--teal);padding:.65rem .85rem;margin:0;font-weight:600;}
+.checks input{width:18px;height:18px;margin:0;accent-color:var(--red);flex:none;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.err{margin:0;background:#fff;color:#a30f08;font-weight:700;padding:.7rem .9rem;border-left:6px solid var(--red);}
+.err:empty{display:none}
+button,.btn{display:inline-block;font:700 1.05rem Inter,sans-serif;background:var(--red);color:#fff;border:4px solid var(--gold);padding:1rem 1.3rem;cursor:pointer;text-decoration:none;text-align:center;}
+button:disabled{opacity:.65;cursor:wait;}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+.fine{font-size:.85rem;margin:0;} .fine a{color:inherit;}
+.done{background:var(--cream);color:var(--ink);padding:1.6rem;border:4px solid #111;}
+.done b{display:block;font:900 2.4rem/1 'Grenze Gotisch',Georgia,serif;color:var(--red);margin-bottom:.6rem;}
+.done p{margin:0 0 1rem;}
+@media (max-width:800px){.sheet{padding:40px 30px 50px}.grid{grid-template-columns:1fr;gap:26px}.row{grid-template-columns:1fr}.flyers{order:2}.star{width:22px;height:22px}.mi{gap:8px}}
+@media (max-width:420px){.star.s{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 24 24"><path d="M12 1l2.7 8h8.4l-6.8 5 2.6 8.2L12 17.200l-6.900 5L7.700 14 .9 9h8.400z"/></symbol></svg>
+<div class="sheet">
+  <i class="wire t"></i><i class="wire b"></i><i class="wire l"></i><i class="wire r"></i>
+  <div class="top"><a href="/">Nexus</a><a href="/miarte">The event</a></div>
+  <header>
+    <div class="mi"><svg class="star s"><use href="#st"/></svg><svg class="star"><use href="#st"/></svg><b>Mi Arte es Resistencia</b><svg class="star"><use href="#st"/></svg><svg class="star s"><use href="#st"/></svg></div>
+    <h1>Call for Vendors</h1>
+    <p class="jazz">An Afro-Latin Jazz Night at KLK Border</p>
+    <p class="when">Saturday, December 12 · 5–9 PM<br>195 Virginia Ave, San Ysidro</p>
+    <p class="due">Submit by Monday, December 7<br>No vendor fee · No percentage of your sales</p>
+  </header>
+  <div class="grid">
+    <div class="flyers">
+      <img src="/images/mi-arte/call-for-vendors-2.webp" width="1415" height="2000" alt="Mi Arte es Resistencia call for vendors flyer: An Afro-Latin Jazz Night at KLK Border, December 12th, 5 to 9 PM.">
+      <img src="/images/mi-arte/call-for-vendors-1.webp" width="1415" height="2000" loading="lazy" alt="Call for vendors flyer with a painted market of fruit, flowers and piñatas. Why local vendors? Support your local economy. Return the power to the people.">
+    </div>
+    <div>
+      <div class="why" id="why"><b>Why local vendors?</b>
+        <p>Support your local economy. Keep money circulating in the community, so that the money can return to the community. Not to the capitalist, gentrifying outsiders coming into our neighborhoods, displacing business and the livelihoods of us working-class people.</p>
+        <p class="ppl">Return the power to the people.</p></div>
+      <form id="f" novalidate>
+        <div class="row"><div><label for="n">Your name</label><input id="n" name="name" autocomplete="name" maxlength="120"></div><div><label for="b">Business or vendor name</label><input id="b" name="business" autocomplete="organization" maxlength="120"></div></div>
+        <div class="row"><div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" maxlength="200"></div><div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" maxlength="40"></div></div>
+        <div class="row"><div><label for="c">City or neighborhood</label><input id="c" name="city" placeholder="San Ysidro, Barrio Logan…" maxlength="120"></div>
+          <div><label for="k">What kind of vendor?</label><select id="k" name="category"><option value="">Choose one</option><option>Food or drinks</option><option>Art and prints</option><option>Clothing and accessories</option><option>Jewelry</option><option>Handmade crafts</option><option>Plants and flowers</option><option>Books, zines and music</option><option>Vintage or thrift</option><option>Beauty and wellness</option><option>Something else</option></select></div></div>
+        <div><label for="s">What do you sell?</label><textarea id="s" name="products" rows="4" maxlength="2000" placeholder="Your products and rough prices"></textarea></div>
+        <div class="row"><div><label for="i">Instagram <small>(optional)</small></label><input id="i" name="instagram" placeholder="@" maxlength="120"></div><div><label for="l">Website or photos link <small>(optional)</small></label><input id="l" name="link" inputmode="url" maxlength="500"></div></div>
+        <fieldset><legend>What would you need? <small>(optional)</small></legend><div class="checks">
+          <label><input type="checkbox" name="need" value="Needs a table">A table</label><label><input type="checkbox" name="need" value="Needs electricity">Electricity</label><label><input type="checkbox" name="need" value="Bringing own table">I have my own table</label><label><input type="checkbox" name="need" value="Bringing own canopy">I have my own canopy</label></div></fieldset>
+        <div><label for="m">Permits you have <small>(optional, e.g. seller's permit, food handler card)</small></label><input id="m" name="permits" maxlength="300"></div>
+        <div><label for="o">Anything else? <small>(optional)</small></label><textarea id="o" name="notes" rows="3" maxlength="1500"></textarea></div>
+        <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <p class="err" id="err" role="alert"></p>
+        <button type="submit">Submit as a vendor</button>
+        <p class="fine">Your submission goes to the organizers at now@nexusglobal.info, and you'll get a confirmation email. Sending this form doesn't reserve a spot: the organizers will email you about a spot and table details. By submitting you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden><b>¡Gracias!</b><p id="done-p">We got your submission and emailed you a confirmation. The organizers will email you about a spot and table details.</p><a class="btn" href="/miarte">See the event</a></div>
+      <div class="done" id="closed" hidden><b>Vendor submissions are closed.</b><p>Thank you to every vendor who reached out. Questions? now@nexusglobal.info</p><a class="btn" href="/miarte">See the event</a></div>
+    </div>
+  </div>
+</div>
+<script>
+const f = document.getElementById('f'), err = document.getElementById('err'), btn = f.querySelector('button'), FN = 'https://ljmeugrvvuxglwfyhxhj.supabase.co/functions/v1/vendor-call';
+if (Date.now() > Date.parse('2026-12-07T23:59:59-08:00')) { f.hidden = true; document.getElementById('closed').hidden = false; }
+// Visit tracking for the Nexus dashboard (anonymous, real site only)
+(function () {
+  if (!/(^|\.)nexusglobal\.info$/.test(location.hostname)) return;
+  const K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqbWV1Z3J2dnV4Z2x3ZnloeGhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4NzExOTcsImV4cCI6MjA5NDQ0NzE5N30.B8O0qLMOjPKUP_xoOE3lF5R8kJOQJt6QBM3f1kkE-5k';
+  let v; try { v = localStorage.getItem('nx_vid') || Math.random().toString(36).slice(2); localStorage.setItem('nx_vid', v); } catch (e) { v = Math.random().toString(36).slice(2); }
+  const q = new URLSearchParams(location.search);
+  window.nxT = (name, label) => fetch('https://ljmeugrvvuxglwfyhxhj.supabase.co/rest/v1/rpc/track_event', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K },
+    body: JSON.stringify({ p_visitor: v, p_session: v, p_name: name, p_page: '/vendors', p_label: label || null, p_event: 'mi-arte-2026', p_referrer: document.referrer || null, p_utm_source: q.get('utm_source'), p_device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'desktop' }) }).catch(() => {});
+  nxT('page_view');
+})();
+const RULES = [['name', v => v.length > 1, 'Please add your name.'], ['business', v => v.length > 1, 'Please add your business or vendor name.'],
+  ['email', v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'Please add a valid email.'], ['phone', v => v.replace(/\D/g, '').length >= 10, 'Please add a phone number with area code.'],
+  ['city', v => v, 'Please add your city or neighborhood.'], ['category', v => v, 'Please choose what kind of vendor you are.'],
+  ['products', v => v.length >= 10, 'Please tell us a little more about what you sell.']];
+f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (btn.disabled) return;
+  const d = Object.fromEntries(new FormData(f).entries());
+  d.needs = new FormData(f).getAll('need').join(', '); delete d.need;
+  f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  for (const [k, ok, msg] of RULES) if (!ok((d[k] || '').trim())) { const el = f.elements[k]; el.parentNode.append(err); err.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.focus(); return; }
+  btn.before(err); err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) { err.textContent = j.error || 'Couldn’t send. Please try again, or email now@nexusglobal.info.'; }
+    else {
+      if (j.emailed === false) document.getElementById('done-p').textContent = 'We got your submission. The organizers will email you about a spot and table details.';
+      f.hidden = true; document.getElementById('why').hidden = true; const done = document.getElementById('done'); done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
+      if (window.nxT) nxT('vendor_submit', d.category);
+    }
+  } catch (x) { err.textContent = 'Couldn’t send. Check your connection and try again, or email now@nexusglobal.info.'; }
+  btn.disabled = false; btn.textContent = 'Submit as a vendor';
+});
+</script>
+</body>
+</html>
