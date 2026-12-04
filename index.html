@@ -2693,7 +2693,7 @@ body.has-feature #feat-pills{display:flex;}
           <img class="ar-call-flyer" src="images/mi-arte/call-for-artists.webp?v=2" alt="Mi Arte es Resistencia call for artists flyer: all media forms accepted, art displayed at KLK Border, submissions due December 3rd." loading="lazy">
           <div>
             <p class="ar-call-q">How is your art and identity a product of colonialism? How is it a political weapon?</p>
-            <ul class="ar-call-facts"><li><b>All media accepted</b>Painting, photo, print, sculpture, film, poetry, textile, digital…</li><li><b>Shown at KLK Border</b>On December 12 during the event.</li><li><b>Due December 3, 2026</b>Free to submit.</li><li><b>If selected</b>Art must be ready to hang. We'll email selected artists with drop-off and pick-up details.</li></ul>
+            <ul class="ar-call-facts"><li><b>All media accepted</b>Painting, photo, print, sculpture, film, poetry, textile, digital…</li><li><b>Shown at KLK Border</b>On December 12 during the event.</li><li><b>Due December 5, 2026</b>Free to submit.</li><li><b>If selected</b>Art must be ready to hang. We'll email selected artists with drop-off and pick-up details.</li></ul>
             <div class="ar-ctas"><a class="ar-btn ar-btn--red" href="/artistcall" data-track="Mi Arte: open artist call">Submit your art →</a><button class="ar-btn" type="button" id="ar-call-share" data-track="Mi Arte: share artist call">Share the call</button></div>
             <p class="ar-fine" style="margin-top:.8rem">Share it with artists: nexusglobal.info/artistcall</p>
           </div>
@@ -8530,7 +8530,7 @@ async function arDonate() {
 }
 ['ar-donate', 'ar-donate2'].forEach(id => document.getElementById(id).addEventListener('click', arDonate));
 document.getElementById('ar-call-share').addEventListener('click', async e => {
-  const data = { title: 'Call for Artists · Mi Arte es Resistencia', text: 'All media accepted. Shown at KLK Border on Dec 12. Free to submit, due Dec 3.', url: 'https://nexusglobal.info/artistcall' };
+  const data = { title: 'Call for Artists · Mi Arte es Resistencia', text: 'All media accepted. Shown at KLK Border on Dec 12. Free to submit, due Dec 5.', url: 'https://nexusglobal.info/artistcall' };
   try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); e.target.textContent = 'Link copied ✓'; } } catch (x) {}
 });
 /* ── Movie Night Pajama Party: falling pillow feathers + tickets ── */
