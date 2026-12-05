@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-itunes-app" content="app-id=6840930570">
 <title>Nexus San Diego | Music, Dance &amp; Film Events</title>
 <meta name="description" content="Nexus is a San Diego cultural organization for music, dance, and film, home of the sold-out Nexus Film Festival, the Campus Series at UCSD, and Nex Up.">
 <link rel="canonical" href="https://nexusglobal.info/">
@@ -756,7 +757,7 @@ body.has-feature #feat-pills{display:flex;}
   <h1 class="land-logo">NEXUS</h1>
   <p class="land-tag">The intersection of music, dance, and film</p>
   <button class="land-enter" id="land-enter-btn">Enter</button>
-  <button class="land-app" type="button" data-go="pg-app">The Nexus App · Join the list →</button>
+  <a class="land-app" href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl data-track="Landing: Get the app">Get the Nexus App ↗</a>
   <div class="land-hint"><a href="#/tickets">My Tickets</a> &nbsp;·&nbsp; <a href="#/account">Sign in / Join</a> &nbsp;·&nbsp; @n3xus.now &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/support/">Help</a></div>
 </div>
 
@@ -890,7 +891,7 @@ body.has-feature #feat-pills{display:flex;}
   <!-- Bottom bar -->
   <div id="bar">
     <span><a href="#/tickets" class="bar-tix" data-track="Home: My Tickets">My Tickets</a> &nbsp;·&nbsp; <a href="#/account" data-track="Home: Account">Sign in / Join</a></span>
-    <button class="bar-app" type="button" data-go="pg-app">The Nexus App →</button>
+    <a class="bar-app" href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl data-track="Home: Get the app">Get the App ↗</a>
     <a href="https://www.instagram.com/n3xus.now/" target="_blank" rel="noopener">@n3xus.now</a>
   </div>
   <div id="legal-line">© 2026 Nexus · Noter LLC <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Help</a><a href="https://notersessions.com/?utm_source=nexus&amp;utm_medium=website" target="_blank" rel="noopener" data-track="Noter Sessions: home footer">Noter Sessions ↗</a></div>
@@ -2531,7 +2532,7 @@ body.has-feature #feat-pills{display:flex;}
         <div class="bb-night">
           <div class="bb-step"><i>6 – 9 PM · UC San Diego</i><b>The Showcase</b><p>The MC Club's showcase on campus, with Nexus and our sponsors live on the ground. Celsius, Koia, Solely and WaterBoy.</p></div>
           <div class="bb-step"><i>10 PM – 1 AM · Uppercuts</i><b>The After Party</b><p>The night moves to Ocean Beach. Four live sets and the whole crowd from the showcase.</p></div>
-          <div class="bb-step"><i>All Night</i><b>The Nexus App</b><p>Find the next show, keep your tickets and connect with the artists. <a href="#/app">Get early access →</a></p></div>
+          <div class="bb-step"><i>All Night</i><b>The Nexus App</b><p>Find the next show, keep your tickets and connect with the artists. <a href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl>Download the app ↗</a></p></div>
         </div>
 
         <h3 class="bb-h">Showcase Sponsors</h3>
@@ -4275,6 +4276,7 @@ body:has(.nx-ov:not([hidden])) #cur{display:none;}
 .nx-promo-msg.is-bad{color:#ff9b8a;}
 .nx-check{display:flex;gap:.7rem;align-items:flex-start;font-size:.54rem;line-height:1.7;color:rgba(243,230,204,.75);}
 .nx-check input{margin-top:.25rem;accent-color:#c4943c;}
+.nx-getapp{text-decoration:none;}
 .nx-fine{font-size:.5rem;line-height:1.8;color:rgba(243,230,204,.55);text-align:center;}
 .nx-agree a,.nx-check a{color:inherit;text-decoration:underline;cursor:none;}
 body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
@@ -6742,9 +6744,9 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
 @media(prefers-reduced-motion:reduce){.app-pill::before{animation:none;}}
 
 /* Entry points from the landing page and home */
-.land-app{margin-top:1.4rem;background:none;border:1px solid rgba(197,243,124,.5);border-radius:999px;color:#C5F37C;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;padding:.7rem 1.2rem;cursor:none;transition:background .2s;}
+.land-app{display:inline-block;text-decoration:none;margin-top:1.4rem;background:none;border:1px solid rgba(197,243,124,.5);border-radius:999px;color:#C5F37C;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;padding:.7rem 1.2rem;cursor:none;transition:background .2s;}
 .land-app:hover{background:rgba(197,243,124,.12);}
-#bar .bar-app{background:none;border:none;color:#C5F37C;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:none;padding:0;}
+#bar .bar-app{text-decoration:none;background:none;border:none;color:#C5F37C;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:none;padding:0;}
 </style>
 
 <div class="page" id="pg-app">
@@ -6760,12 +6762,12 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
     <div class="app-wrap">
       <section class="app-hero">
         <div>
-          <div class="app-pill">Launching this November · iPhone &amp; Android</div>
+          <div class="app-pill">Now on the App Store</div>
           <h1 class="app-h1">Connect.<br>Don't <span>scroll.</span></h1>
           <p class="app-lede">Nexus is the network for San Diego's creatives: musicians, dancers, filmmakers, designers, and the people who show up for them. Share your work, find your collaborators, and get into the shows. Then put your phone down.</p>
           <div class="app-ctas">
-            <a class="app-btn" href="#app-join" data-app-jump>Get early access →</a>
-            <span class="app-note">Free. Early sign-ups get the download link first.</span>
+            <a class="app-btn" href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl data-track="App page: Download">Download on the App Store ↗</a>
+            <span class="app-note">Free on iPhone. <a href="#app-join" data-app-jump style="color:var(--forest);font-weight:600">On Android?</a></span>
           </div>
         </div>
         <div class="app-phone" aria-hidden="true">
@@ -6826,9 +6828,12 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
 
       <section class="app-sec app-join" id="app-join">
         <div>
-          <div class="app-k">Early access</div>
-          <h2 class="app-h2">Be first in when it launches.</h2>
-          <p class="app-lede">Join the list and we'll send you the download link by email, and by text if you'd like, the day Nexus goes live this November.</p>
+          <div class="app-k">On iPhone</div>
+          <h2 class="app-h2">Nexus is live. Come on in.</h2>
+          <p class="app-lede">Free on the App Store. Make your profile, find your people and keep up with every Nexus night.</p>
+          <div class="app-ctas" style="margin-bottom:2.6rem"><a class="app-btn" href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl data-track="App page: Download (join)">Download on the App Store ↗</a></div>
+          <div class="app-k">On Android</div>
+          <p class="app-lede" style="margin-bottom:0">Android is on the way. Leave your details and we'll send you the Google Play link the day it's ready.</p>
         </div>
         <div>
           <form class="app-form" id="app-form" novalidate>
@@ -6836,14 +6841,9 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
               <label class="app-field"><span>Name</span><input class="app-in" name="fullname" autocomplete="name" required></label>
               <label class="app-field"><span>Email</span><input class="app-in" name="email" type="email" autocomplete="email" required></label>
             </div>
-            <label class="app-field"><span>Mobile <small>(optional, for a text when it's live)</small></span><input class="app-in" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0123"></label>
-            <label class="app-consent"><input type="checkbox" name="sms" id="app-sms"><span id="app-sms-text">Text me the download link when the Nexus app launches, plus occasional Nexus updates. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
-            <div class="app-field"><span>Your phone</span>
-              <div class="app-seg" role="radiogroup" aria-label="Your phone">
-                <input type="radio" name="platform" id="app-ios" value="iphone" checked><label for="app-ios">iPhone</label>
-                <input type="radio" name="platform" id="app-android" value="android"><label for="app-android">Android</label>
-              </div>
-            </div>
+            <label class="app-field"><span>Mobile <small>(optional, for a text when it's on Android)</small></span><input class="app-in" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0123"></label>
+            <label class="app-consent"><input type="checkbox" name="sms" id="app-sms"><span id="app-sms-text">Text me the Google Play link when Nexus is on Android, plus occasional Nexus updates. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+            <input type="hidden" name="platform" value="android">
             <label class="app-field"><span>What do you make? <small>(optional)</small></span>
               <select class="app-in" name="medium">
                 <option value="">Choose one</option>
@@ -6854,7 +6854,7 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
             </label>
             <input class="app-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="app-err" id="app-err" role="alert"></p>
-            <button class="app-btn" type="submit" id="app-go">Join the list →</button>
+            <button class="app-btn" type="submit" id="app-go">Join the Android list →</button>
             <p class="app-fine">We'll only use your email and number to tell you about Nexus. No spam, and you can leave anytime.</p>
           </form>
           <div class="app-form app-done" id="app-done" hidden>
@@ -6871,11 +6871,11 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
         <div class="app-k">Questions</div>
         <h2 class="app-h2">Good to know</h2>
         <div class="app-faq">
-          <details><summary>When does it launch?</summary><p>This November. Everyone on the list gets the download link the day it's live, by email and by text if you asked for one.</p></details>
+          <details><summary>Is it out?</summary><p>Yes. Nexus is free on the App Store for iPhone. Android is on the way: join the Android list above and we'll send you the link.</p></details>
           <details><summary>Does it cost anything?</summary><p>The app is free. Tickets to paid shows are sold inside it, with a lower fee than Eventbrite.</p></details>
           <details><summary>Who is it for?</summary><p>Creatives in San Diego and the region: musicians, dancers, filmmakers, designers, photographers, writers, and anyone who loves going to their shows.</p></details>
           <details><summary>What happens to my sign-up info?</summary><p>We use it only to tell you about Nexus. Your number is used for texts only if you checked the box, and you can reply STOP anytime.</p></details>
-          <details><summary>iPhone or Android?</summary><p>Both. Tell us which phone you have so we send you the right link.</p></details>
+          <details><summary>iPhone or Android?</summary><p>iPhone now, Android soon.</p></details>
         </div>
       </section>
 
@@ -6982,6 +6982,7 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
       <button class="nx-back nx-back--c" type="button" id="nx-code-again">Use a different email or send a new code</button>
     </form>
     <p class="nx-fine" id="nx-tix-fine" hidden>Show this live ticket at the door. The QR code changes every few seconds, so screenshots and forwarded copies won't scan. No signal or dead battery? Just give the door your name.</p>
+    <a class="nx-back nx-back--c nx-getapp" id="nx-tix-app" href="https://apps.apple.com/us/app/nexus-creative-connections/id6840930570" target="_blank" rel="noopener" data-app-dl data-track="Wallet: Get the app" hidden>Every Nexus night in one place: get the Nexus app ↗</a>
     <button class="nx-back nx-back--c" type="button" id="nx-code-two" hidden>Got a second code in your email? Enter it</button>
     <button class="nx-back nx-back--c" type="button" id="nx-tix-add" hidden>Bought more tickets with another email? Add them</button>
   </div>
@@ -8147,6 +8148,7 @@ function nxRenderWallet(w) {
   const one = groups.length === 1 ? groups[0] : groups.find(g => g.key === NXW.sel);
   list.innerHTML = '';
   document.getElementById('nx-tix-fine').hidden = !one;
+  document.getElementById('nx-tix-app').hidden = !one;
   document.getElementById('nx-tix-add').hidden = false;
   document.getElementById('nx-code-two').hidden = !nxCodeLeft.length || !groups.length;
   if (!groups.length) {
@@ -8697,6 +8699,13 @@ nxLoadHP();
    Saved by the app's join-waitlist function; notify-waitlist sends the download links at launch.
    Share links like nexusglobal.info/?ref=instagram#/app to see where sign-ups come from.
 ════════════════════════════════════════════ */
+document.querySelectorAll('[data-app-dl]').forEach(a => a.addEventListener('click', e => {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  e.preventDefault();
+  nxHide('nx-tix');
+  if (!document.getElementById('pg-app').classList.contains('on')) go('pg-app');
+  setTimeout(() => document.getElementById('app-join').scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
+}));
 (function appWaitlist() {
   const form = document.getElementById('app-form');
   const err = document.getElementById('app-err');
@@ -8741,7 +8750,7 @@ nxLoadHP();
         res = error ? { error: "Couldn't save your sign-up. Please try again." } : { position: 0, texting: signup.smsConsent };
       }
     }
-    go.disabled = false; go.textContent = 'Join the list →';
+    go.disabled = false; go.textContent = 'Join the Android list →';
     if (res.error) return fail(res.error);
     // No place in line from the fallback inbox: show a check instead of a number
     const pos = document.getElementById('app-pos');
@@ -8749,14 +8758,14 @@ nxLoadHP();
     else { pos.textContent = '✓'; pos.parentNode.firstChild.textContent = ''; }
     const how = res.texting ? 'email and text you' : 'email you';
     document.getElementById('app-done-msg').textContent = (res.updated ? 'You were already on the list, so we updated your details. ' : '') +
-      `We'll ${how} the download link the day Nexus goes live this November.`;
+      `We'll ${how} the Google Play link the day Nexus is on Android.`;
     form.hidden = true;
     document.getElementById('app-done').hidden = false;
   });
 
   document.getElementById('app-share').addEventListener('click', async () => {
     const note = document.getElementById('app-share-note');
-    const data = { title: 'Nexus', text: 'Nexus is a new app for San Diego creatives. Join the early list:', url: shareUrl };
+    const data = { title: 'Nexus', text: 'Nexus is the new app for San Diego creatives. Get it here:', url: shareUrl };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(shareUrl);
