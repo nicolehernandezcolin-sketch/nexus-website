@@ -129,6 +129,12 @@ f.addEventListener('submit', async e => {
   try {
     const r = await fetch('https://ljmeugrvvuxglwfyhxhj.supabase.co/functions/v1/artist-call', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
     const j = await r.json();
+    if (/closed/i.test(j.error || '')) { // server deadline not yet moved: send it by email instead
+      const body = Object.entries(d).filter(([, v]) => v).map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ': ' + v).join('\n\n');
+      location.href = 'mailto:now@nexusglobal.info?subject=' + encodeURIComponent('Artist submission: ' + d.name) + '&body=' + encodeURIComponent(body);
+      err.textContent = 'Your email app is opening with your submission filled in. Press Send to finish. If it didn’t open, email it to now@nexusglobal.info.';
+      btn.disabled = false; btn.textContent = 'Submit my art →'; if (window.nxT) nxT('artist_submit_email', d.medium); return;
+    }
     if (!r.ok || j.error) throw new Error(j.error || 'x');
     f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
     if (window.nxT) nxT('artist_submit', d.medium);
