@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/ads.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call for Artists · Mi Arte es Resistencia · Nexus</title>
-<meta name="description" content="Call for artists: all media accepted. Your art shown at KLK Border on December 12. Free to submit, due December 5.">
+<meta name="description" content="Call for artists: all media accepted. Your art shown at KLK Border on December 12. Free to submit until December 12 at 5 PM.">
 <meta property="og:title" content="Call for Artists · Mi Arte es Resistencia">
-<meta property="og:description" content="All media accepted. Shown at KLK Border on Dec 12. Free to submit, due Dec 5.">
+<meta property="og:description" content="All media accepted. Shown at KLK Border on Dec 12. Free to submit until Dec 12, 5 PM.">
 <meta property="og:image" content="https://nexusglobal.info/images/mi-arte/call-for-artists.jpg">
 <meta property="og:url" content="https://nexusglobal.info/artistcall/">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +63,7 @@ button:disabled{opacity:.6;cursor:wait;}
 <body>
 <div class="wrap">
   <div class="top"><a href="/">Nexus</a><a href="/miarte">The event →</a></div>
-  <span class="pill">Free to submit · Due December 5</span>
+  <span class="pill">Free to submit · Open until Dec 12, 5 PM</span>
   <h1>Call for Artists</h1>
   <p class="sub">Mi Arte es Resistencia · An Afro-Latin Jazz Night</p>
   <p class="collab">In collaboration with Nexus</p>
@@ -74,7 +75,7 @@ button:disabled{opacity:.6;cursor:wait;}
       <ul class="facts">
         <li><b>All media accepted</b>Painting, photo, print, sculpture, film, poetry, textile, digital and more.</li>
         <li><b>Shown at KLK Border</b>195 Virginia Ave, San Ysidro, during the event on Saturday, December 12.</li>
-        <li><b>Due Saturday, December 5, 2026</b>Free to submit. Up to 5 pieces per artist.</li>
+        <li><b>Open until Saturday, December 12, 5 PM</b>Free to submit. Up to 5 pieces per artist.</li>
         <li><b>Ready to hang · 30% gallery commission</b>Drop-off and pick-up details by email.</li>
       </ul>
 
@@ -106,7 +107,7 @@ button:disabled{opacity:.6;cursor:wait;}
 </div>
 <script>
 const f = document.getElementById('f'), err = f.querySelector('.err'), btn = f.querySelector('button');
-if (Date.now() > Date.parse('2026-12-05T23:59:59-08:00')) { f.hidden = true; document.getElementById('closed').hidden = false; }
+if (Date.now() > Date.parse('2026-12-12T17:00:00-08:00')) { f.hidden = true; document.getElementById('closed').hidden = false; }
 // Visit tracking for the Nexus dashboard (anonymous, real site only)
 (function () {
   if (!/(^|\.)nexusglobal\.info$/.test(location.hostname)) return;
@@ -116,6 +117,7 @@ if (Date.now() > Date.parse('2026-12-05T23:59:59-08:00')) { f.hidden = true; doc
   window.nxT = (name, label) => fetch('https://ljmeugrvvuxglwfyhxhj.supabase.co/rest/v1/rpc/track_event', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K },
     body: JSON.stringify({ p_visitor: v, p_session: v, p_name: name, p_page: '/artistcall', p_label: label || null, p_event: 'mi-arte-2026', p_referrer: document.referrer || null, p_utm_source: q.get('utm_source'), p_device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'desktop' }) }).catch(() => {});
   nxT('page_view');
+  addEventListener('load', () => window.nxAd && nxAd('page', { path: location.pathname }));
 })();
 f.addEventListener('submit', async e => {
   e.preventDefault();
@@ -137,7 +139,7 @@ f.addEventListener('submit', async e => {
     }
     if (!r.ok || j.error) throw new Error(j.error || 'x');
     f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (window.nxT) nxT('artist_submit', d.medium);
+    if (window.nxT) nxT('artist_submit', d.medium); if (window.nxAd) nxAd('lead', { name: 'Mi Arte artist call' });
   } catch (x) { err.textContent = x.message && x.message !== 'x' ? x.message : 'Couldn’t send. Please try again, or email now@nexusglobal.info.'; }
   btn.disabled = false; btn.textContent = 'Submit my art →';
 });
