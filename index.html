@@ -8129,7 +8129,7 @@ async function nxLoadHP() {
   NX.quotes['house-party-amg'] = q;
   set('hp-tier', 'Tickets · ' + q.tier.name);
   set('hp-price', nxMoney2(q.allInCents));
-  set('hp-price-d', 'All-in, fees included.' + (q.left !== null ? ' ' + q.left + ' spots left.' : '') + ' Up to 4 per person.');
+  set('hp-price-d', 'All-in, fees included.' + (q.left !== null ? ' Going fast!' : '') + ' Up to 4 per person.');
   const pt = { timeZone: 'America/Los_Angeles' };
   if (q.event && q.event.when) document.getElementById('hp-when').innerHTML = '<b>' + q.event.when.replace(/[<&]/g, '') + '</b>';
   if (q.secretLocation) {
@@ -8670,7 +8670,7 @@ async function pjLoad() {
   set('pj-tier', 'Tickets · ' + q.tier.name);
   set('pj-price', nxMoney2(q.allInCents));
   // A small room: show how many seats are left, across the app and the website
-  const seats = q.left === null || q.left === undefined ? '' : q.left <= 10 ? ' Only ' + q.left + (q.left === 1 ? ' seat' : ' seats') + ' left!' : ' ' + q.left + ' seats left.';
+  const seats = q.left === null || q.left === undefined ? '' : ' Going fast!';
   set('pj-price-d', 'All-in, fees included. Your seat for the screening and the pajama party. Up to 4 per person.' + seats);
   buy.textContent = 'Get Tickets ✦';
   buy.onclick = () => nxOpenBox('movie-night-2026');
@@ -8778,7 +8778,7 @@ async function nxOpenEvents(slug) {
     const note = { app: 'RSVP in the Nexus app', soon: 'Tickets go on sale soon', sold_out: 'Sold out', closed: 'Online sales have ended' }[c.e.state];
     if (note) { el('p', 'nx-evt-note', note, card); }
     else {
-      el('p', 'nx-evt-note', nxMoney(c.e.all_in_cents) + ', fees included' + (c.e.left != null && c.e.left <= 10 ? ' · ' + c.e.left + ' left' : ''), card);
+      el('p', 'nx-evt-note', nxMoney(c.e.all_in_cents) + ', fees included' + (c.e.left != null && c.e.left <= 10 ? ' · Going fast' : ''), card);
       const go = el('button', 'nx-btn', 'Get Tickets →', card); go.type = 'button';
       go.addEventListener('click', async () => {
         go.disabled = true; go.textContent = 'One moment…';
