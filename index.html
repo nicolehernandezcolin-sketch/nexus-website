@@ -4674,7 +4674,18 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
 .nx-door-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:1rem;font-size:.7rem;letter-spacing:.1em;border-bottom:1px solid #333;}
 .nx-door-x{background:none;border:none;color:#fff;font-size:1.2rem;}
 .nx-door-pin{display:flex;flex-direction:column;gap:1rem;padding:2rem 1.2rem;font-size:.7rem;}
-.nx-cam{position:relative;aspect-ratio:1;background:#111;overflow:hidden;}
+.nx-cam{position:relative;aspect-ratio:1;max-height:58vh;background:#111;overflow:hidden;}
+#nx-door-live{display:flex;flex-direction:column;}
+.nx-cam-flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1rem;text-align:center;color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:opacity .12s;}
+.nx-cam-flash i{font-style:normal;font-size:clamp(4rem,22vw,7rem);line-height:1;}
+.nx-cam-flash b{font-size:clamp(1.1rem,5vw,1.5rem);line-height:1.2;}
+.nx-cam-flash span{font-size:.85rem;opacity:.92;}
+.nx-cam.ok .nx-cam-flash{opacity:1;background:rgba(31,138,61,.88);}
+.nx-cam.bad .nx-cam-flash{opacity:1;background:rgba(179,38,30,.9);}
+.nx-cam.wait .nx-cam-flash{opacity:1;background:rgba(0,0,0,.35);}
+.nx-cam.ok .nx-cam-frame{border-color:#3ecf5a;} .nx-cam.bad .nx-cam-frame{border-color:#ff6b5e;}
+#nx-door.ok-flash{box-shadow:inset 0 0 0 10px #1f8a3d;} #nx-door.bad-flash{box-shadow:inset 0 0 0 10px #b3261e;}
+.nx-result{position:sticky;bottom:0;z-index:2;}
 .nx-cam video{width:100%;height:100%;object-fit:cover;}
 .nx-cam-frame{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.75);border-radius:14px;}
 .nx-result{padding:1.4rem 1rem;font-size:1.05rem;line-height:1.4;text-align:center;font-weight:700;background:#222;}
@@ -5254,6 +5265,10 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
     .pj-card{margin-top:2.6rem;background:#fff;border-radius:30px;padding:2rem 1.6rem;box-shadow:0 24px 60px rgba(143,16,21,.16);border:2px solid var(--pj-pink);display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;position:relative;overflow:hidden;}
     .pj-card::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--pj-blush),transparent 70%);}
     .pj-k{font:700 .56rem 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--pj-red2);}
+    .pj-so{background:linear-gradient(135deg,#fff,#fdeef0);text-align:center;}
+    .pj-so .pj-final{display:none;}
+    .pj-stamp{display:inline-block;font-size:.72em;padding:.12em .5em;border:.09em solid var(--pj-red);border-radius:.25em;transform:rotate(-6deg);letter-spacing:.02em;text-transform:uppercase;box-shadow:inset 0 0 0 .04em #fff,0 10px 24px rgba(196,26,31,.18);animation:pjStamp .7s cubic-bezier(.2,1.6,.4,1) both;}
+    @keyframes pjStamp{from{transform:rotate(-6deg) scale(1.8);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
     .pj-price{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(3rem,9vw,4.4rem);line-height:1;color:var(--pj-red);margin:.3rem 0;}
     .pj-d{font-size:.88rem;line-height:1.55;color:#5a3a3c;}
     .pj-final{font:700 .58rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pj-red2);margin-top:.6rem;}
@@ -7139,7 +7154,7 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
       <p class="nx-err" id="nx-pin-err" role="alert"></p>
     </form>
     <div id="nx-door-live" hidden>
-      <div class="nx-cam"><video id="nx-video" playsinline muted></video><div class="nx-cam-frame"></div></div>
+      <div class="nx-cam" id="nx-cam"><video id="nx-video" playsinline muted></video><div class="nx-cam-frame"></div><div class="nx-cam-flash" aria-hidden="true"><i id="nx-flash-i"></i><b id="nx-flash-b"></b><span id="nx-flash-s"></span></div></div>
       <div class="nx-result" id="nx-result" aria-live="assertive">Point the camera at a ticket</div>
       <form id="nx-door-find" class="nx-door-find">
         <input class="nx-in" id="nx-find" placeholder="No QR? Search name, email, ticket # or last 4 of phone" autocomplete="off">
@@ -7309,7 +7324,7 @@ const FEATURE_PAGES = [
     k: 'Sat · Dec 12', t: 'Mi Arte', s: 'es Resistencia', pill: 'Mi Arte es Resistencia · $10 →', font: 'goth', cta2: 'Tickets $10',
     colors: ['#c8231b', '#f3ead8', '#f2d13a'], grad: '#4a0906', ink: '#f3ead8', cta: ['#f2d13a', '#111'], pillc: ['#c8231b', '#f3ead8'], ring: '#f2d13a' },
   { slug: 'movie-night-2026', href: '#/film/movie-night', ends: '2026-12-14T00:00:00-08:00',
-    k: 'Sun · Dec 13', t: 'Movie Night', s: 'Pajama Party', pill: 'Movie Night · $26', font: 'pj', cta2: '$26 · Tickets',
+    k: 'Sun · Dec 13', t: 'Movie Night', s: 'Pajama Party', pill: 'Movie Night · Sold Out ♡', font: 'pj', cta2: 'Sold Out ♡',
     colors: ['#f6dcd6', '#c41a1f', '#ffffff'], grad: '#e59aa5', ink: '#8f1015', cta: ['#c41a1f', '#fff'], pillc: ['#f6dcd6', '#8f1015'], ring: '#c41a1f' },
 ].filter(f => Date.now() < Date.parse(f.ends));
 // The events feed (nxLoadFeed) adds events that have no page of their own here.
@@ -8449,11 +8464,36 @@ document.getElementById('nx-tix-add').addEventListener('click', () => { clearInt
 
 /* ── Door scanner: nexusglobal.info/#/door (staff only, PIN-protected) ── */
 let nxPin = '', nxStream = null, nxLast = { code: '', at: 0 }, nxBusy = false;
-function nxDoorResult(ok, text) {
+// Feedback a busy door can't miss: the camera itself turns green or red with a big ✓/✕ and the name,
+// the whole screen gets a coloured edge, the phone beeps and buzzes, and the bar below repeats it.
+let nxAudio = null;
+function nxBeep(ok) {
+  try {
+    nxAudio = nxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    const t = nxAudio.currentTime, o = nxAudio.createOscillator(), g = nxAudio.createGain();
+    o.type = ok ? 'sine' : 'square'; o.frequency.setValueAtTime(ok ? 1320 : 220, t);
+    if (ok) o.frequency.setValueAtTime(1760, t + .07);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + (ok ? .18 : .45));
+    o.connect(g).connect(nxAudio.destination); o.start(t); o.stop(t + .5);
+  } catch (e) {}
+}
+function nxFlash(state, icon, big, small) {
+  const cam = document.getElementById('nx-cam'), door = document.getElementById('nx-door');
+  cam.classList.remove('ok', 'bad', 'wait'); door.classList.remove('ok-flash', 'bad-flash');
+  if (state) cam.classList.add(state);
+  if (state === 'ok' || state === 'bad') door.classList.add(state + '-flash');
+  document.getElementById('nx-flash-i').textContent = icon || '';
+  document.getElementById('nx-flash-b').textContent = big || '';
+  document.getElementById('nx-flash-s').textContent = small || '';
+}
+function nxDoorResult(ok, text, name, sub) {
   const el = document.getElementById('nx-result');
   el.className = 'nx-result ' + (ok ? 'ok' : 'bad'); el.textContent = text;
-  if (navigator.vibrate) navigator.vibrate(ok ? 80 : [80, 60, 80]);
-  clearTimeout(el._t); el._t = setTimeout(() => { el.className = 'nx-result'; el.textContent = 'Point the camera at a ticket'; }, 3500);
+  nxFlash(ok ? 'ok' : 'bad', ok ? '✓' : '✕', name || (ok ? 'Admit' : 'Stop'), sub || '');
+  nxBeep(ok);
+  if (navigator.vibrate) navigator.vibrate(ok ? 80 : [120, 60, 120]);
+  // Green clears fast so the next guest can step up; red stays a little longer to read
+  clearTimeout(el._t); el._t = setTimeout(() => { el.className = 'nx-result'; el.textContent = 'Point the camera at a ticket'; nxFlash(null); }, ok ? 1300 : 2600);
 }
 async function nxDoorStats() {
   // The selling server checks the PIN; one holding earlier tickets adds its count.
@@ -8465,40 +8505,55 @@ async function nxDoorStats() {
 async function nxAdmit(body) {
   nxBusy = true;
   const { server, ...b } = body, ask = k => nxCall('door-check-in', { pin: nxPin, event: NX.event, ...b }, k);
-  const [first, ...more] = server ? [server] : nxServers(NX.event);
-  let r = await ask(first);
-  // Not on the selling server's list: it may be a ticket from before the event moved.
-  for (const k of more) {
-    if (r.error || r.reason !== 'Ticket not found') break;
-    const m = await ask(k);
-    r = m.error ? { ok: false, reason: 'Not found, and earlier tickets couldn’t be checked. Search by name or try again' } : m;
-  }
+  if (b.code) nxFlash('wait', '…', 'Checking', '');
+  // Ask every server that holds this event's tickets at once (a ticket lives on only one), so a ticket
+  // from before the event moved is as quick as a new one
+  const keys = server ? [server] : nxServers(NX.event), rs = await Promise.all(keys.map(ask));
+  let r = rs.find(x => !x.error && x.reason !== 'Ticket not found') || rs[0];
+  if (r.reason === 'Ticket not found' && rs.some(x => x.error)) r = { ok: false, reason: 'Not found, and earlier tickets couldn’t be checked. Search by name or try again' };
   nxBusy = false;
-  if (r.error) nxDoorResult(false, r.error);
-  else if (r.ok) nxDoorResult(true, '✓ ' + r.name + ' · ' + r.tier);
-  else nxDoorResult(false, '✕ ' + r.reason + (r.name ? ' · ' + r.name : '') + (r.checkedInAt ? ' at ' + new Date(r.checkedInAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''));
+  const at = r.checkedInAt ? new Date(r.checkedInAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+  if (r.error) nxDoorResult(false, r.error, 'Try again', r.error);
+  else if (r.ok) nxDoorResult(true, '✓ ' + r.name + ' · ' + r.tier, r.name, r.tier);
+  else nxDoorResult(false, '✕ ' + r.reason + (r.name ? ' · ' + r.name : '') + (at ? ' at ' + at : ''), r.reason, (r.name || '') + (at ? ' · in at ' + at : ''));
   nxDoorStats();
   return r;
 }
 async function nxStartCamera() {
   const video = document.getElementById('nx-video');
   try {
-    nxStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    nxStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false });
+    try { const tr = nxStream.getVideoTracks()[0], c = tr.getCapabilities ? tr.getCapabilities() : {}; if (c.focusMode && c.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
   } catch (e) { nxDoorResult(false, 'Camera blocked. Allow camera access, or search by name below.'); return; }
   video.srcObject = nxStream; await video.play();
-  await nxLoad(...NX.libs.jsqr);
+  // Android Chrome has a built-in QR reader that is much faster; everywhere else (iPhone) uses jsQR on the
+  // centre of the picture only, which is where the ticket is and is far less work per frame.
+  let native = null;
+  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) native = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {}
+  if (!native) await nxLoad(...NX.libs.jsqr);
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const tick = () => {
+  let reading = false;
+  const found = data => {
+    // Ignore the same code held in front of the camera
+    if (!data || (data === nxLast.code && Date.now() - nxLast.at < 5000)) return;
+    nxLast = { code: data, at: Date.now() };
+    nxAdmit({ code: data });
+  };
+  const tick = async () => {
     if (!nxStream) return;
-    if (!nxBusy && video.readyState === video.HAVE_ENOUGH_DATA) {
-      const w = 480, h = Math.round(480 * video.videoHeight / video.videoWidth);
-      canvas.width = w; canvas.height = h; ctx.drawImage(video, 0, 0, w, h);
-      const hit = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
-      // Ignore the same code held in front of the camera for a few seconds
-      if (hit && hit.data && (hit.data !== nxLast.code || Date.now() - nxLast.at > 4000)) {
-        nxLast = { code: hit.data, at: Date.now() };
-        nxAdmit({ code: hit.data });
-      }
+    if (!nxBusy && !reading && video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth) {
+      reading = true;
+      try {
+        if (native) { const c = await native.detect(video); if (c[0]) found(c[0].rawValue); }
+        else {
+          const vw = video.videoWidth, vh = video.videoHeight, side = Math.min(vw, vh) * .8, S = 420;
+          canvas.width = S; canvas.height = S;
+          ctx.drawImage(video, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, S, S);
+          const hit = jsQR(ctx.getImageData(0, 0, S, S).data, S, S, { inversionAttempts: 'dontInvert' });
+          if (hit) found(hit.data);
+        }
+      } catch (e) {}
+      reading = false;
     }
     requestAnimationFrame(tick);
   };
@@ -8523,6 +8578,8 @@ async function nxOpenDoor(key) {
   if (nxPin) document.getElementById('nx-door-pin').requestSubmit();
 }
 document.getElementById('nx-door-pin').addEventListener('submit', async e => {
+  // iPhones only allow sound that starts from a tap, so wake the beeper here
+  try { nxAudio = nxAudio || new (window.AudioContext || window.webkitAudioContext)(); nxAudio.resume(); } catch (x) {}
   e.preventDefault();
   const input = document.getElementById('nx-pin');
   if (input.value) nxPin = input.value;
@@ -8659,11 +8716,23 @@ document.getElementById('ar-call-share').addEventListener('click', async e => {
   }
   box.innerHTML = html;
 })();
+// Sold out: a cozy "all tucked in" card instead of tickets
+function pjSoldOut() {
+  const card = document.getElementById('pj-tickets'); if (!card || card.classList.contains('pj-so')) return;
+  card.classList.add('pj-so');
+  document.getElementById('pj-tier').textContent = 'Movie Night · Sun, Dec 13';
+  document.getElementById('pj-price').innerHTML = '<span class="pj-stamp">Sold Out</span>';
+  document.getElementById('pj-price-d').innerHTML = 'Every seat is tucked in for the night <span aria-hidden="true">🛌✨</span><br>Thank you for filling the whole theater, we love you! Grab your blanket and your besties, see you at 6:30 in your cutest PJs.';
+  const b = document.getElementById('pj-buy'); if (b) b.remove();
+  const m = document.getElementById('pj-mine'); if (m) m.textContent = 'Have a ticket? Open it ♡';
+}
+if (Date.now() > Date.parse('2026-12-13T08:00:00-08:00')) pjSoldOut();
 async function pjLoad() {
   const buy = document.getElementById('pj-buy'), set = (id, t) => { document.getElementById(id).textContent = t; };
+  if (document.getElementById('pj-tickets').classList.contains('pj-so')) return;
   const q = await nxCall('create-guest-checkout', { mode: 'quote', event: 'movie-night-2026' });
   if (q.offline || q.error || !q.tier) {
-    if (q.onSale === false) { set('pj-price', 'Sold Out'); set('pj-price-d', 'Every seat is taken. See you at the movies!'); buy.remove(); return; }
+    if (q.onSale === false) { pjSoldOut(); return; }
     buy.textContent = 'Tickets coming soon ✦'; buy.onclick = () => window.open('https://www.instagram.com/n3xus.now/', '_blank', 'noopener'); return;
   }
   NX.quotes['movie-night-2026'] = q;
