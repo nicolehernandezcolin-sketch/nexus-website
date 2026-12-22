@@ -8499,7 +8499,7 @@ async function nxDoorStats() {
   // The selling server checks the PIN; one holding earlier tickets adds its count.
   const [s, ...more] = await Promise.all(nxServers(NX.event).map(k => nxCall('door-check-in', { pin: nxPin, event: NX.event, mode: 'stats' }, k)));
   if (!s.error) more.forEach(m => { if (!m.error) { s.in += m.in; s.expected += m.expected; } });
-  if (!s.error) document.getElementById('nx-door-stats').textContent = s.in + ' / ' + s.expected + ' in';
+  if (!s.error) document.getElementById('nx-door-stats').textContent = (NX_EVENTS[NX.event].door === 'your event' && s.event ? s.event + ' · ' : '') + s.in + ' / ' + s.expected + ' in';
   return s;
 }
 async function nxAdmit(body) {
@@ -8563,6 +8563,9 @@ function nxStopCamera() { if (nxStream) { nxStream.getTracks().forEach(t => t.st
 async function nxOpenDoor(key) {
   // An event that came from the feed isn't known until the feed loads
   if (key && !Object.values(NX_EVENTS).some(e => e.key === key)) await Promise.race([NX_FEED.ready, new Promise(r => setTimeout(r, 4000))]);
+  // White-label events (sold on an organizer's own site) aren't listed here: #/door/<event slug> opens their door
+  const own = key && /^[a-z0-9-]+-20\d\d$/.test(key) && !NX_EVENTS[key] && !Object.values(NX_EVENTS).some(e => e.key === key);
+  if (own) NX_EVENTS[key] = { feed: true, server: 'app', key, theme: 'app', h: 'Tickets', sub: '', door: 'your event', back: '#/events', ends: new Date(Date.now() + 864e5).toISOString() };
   const slugs = Object.keys(NX_EVENTS);
   const upcoming = s => Date.now() < Date.parse(NX_EVENTS[s].ends);
   // #/door/<key> picks that series' next show (REELFilms has more than one); no key = the next event coming up

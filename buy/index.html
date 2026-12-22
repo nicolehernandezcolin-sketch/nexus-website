@@ -52,6 +52,8 @@ input.i:focus{border-color:var(--accent);outline:none}
 .addr{font-family:var(--fh);font-weight:900;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.15;margin:10px 0}
 .watermark{font-family:var(--fm);font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:16px}
 .hp{position:absolute;left:-9999px}
+.paper{--muted:color-mix(in srgb,var(--ink) 78%,var(--bg));--line:color-mix(in srgb,var(--ink) 24%,transparent);--bad:#a3121a}
+.paper .card{background:#fff}.paper input.i{background:#fff}.paper .btn:not(.ghost){color:var(--bg)}.paper .about{color:var(--ink)}.paper .brand b{letter-spacing:.06em}
 footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
@@ -86,8 +88,16 @@ async function call(name, body) {
 }
 const footer = `<footer>Tickets by <a href="/">Nexus</a> · Questions? <a href="mailto:now@nexusglobal.info">now@nexusglobal.info</a></footer>`;
 function setAccent(c) { if (/^#[0-9a-f]{6}$/i.test(c || '')) document.documentElement.style.setProperty('--accent', c); }
+// White-label events bring their own paper and ink too, so the page reads as the organizer's, not Nexus's.
+function setLook(b) {
+  setAccent(b?.accent);
+  if (![b?.paper, b?.ink].every(c => /^#[0-9a-f]{6}$/i.test(c || ''))) return;
+  const st = document.documentElement.style;
+  st.setProperty('--bg', b.paper); st.setProperty('--ink', b.ink);
+  document.documentElement.classList.add('paper');
+}
 function brandHead(brand) {
-  setAccent(brand?.accent);
+  setLook(brand);
   const logo = /^https:\/\//.test(brand?.logo || '') ? brand.logo : '';
   return `<div class="brand">${logo ? `<img src="${esc(logo)}" alt="${esc(brand.name || '')}">` : `<b>${esc((brand?.name || 'NEXUS').toUpperCase())}</b>`}</div>`;
 }
@@ -149,7 +159,7 @@ async function buyPage(slug) {
       <h1>${esc(ev.title)}</h1>
       <p class="meta">${esc(ev.where || '')}${ev.address ? ' · ' + esc(ev.address) : ''}</p>
       ${ev.secret ? `<div class="card secret"><span class="ic" aria-hidden="true">🔒</span><div><b>A secret-location show.</b> You’ll get the exact address by email and text on the day of the show. Please keep it to yourself.</div></div>` : ''}
-      ${ev.about ? `<p class="about">${esc(ev.about)}</p>` : ''}
+      ${ev.about ? `<p class="about" style="white-space:pre-line">${esc(ev.about)}</p>` : ''}
       <div class="card" id="buy">
         <div class="row between"><div><div class="eyebrow">${esc(Q.tier.name)}</div><div class="price">${money(Q.allInCents)}</div><div class="muted small">${money(Q.unitCents)} ticket + ${money(Q.feeCents)} fee${Q.next ? ` · then $${Q.next.price} + fee` : ''}</div></div>
           <div class="qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><span id="qn" aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="One more">+</button></div></div>
@@ -157,8 +167,8 @@ async function buyPage(slug) {
           <label for="nm">Full name</label><input class="i" id="nm" name="fullname" autocomplete="name" required>
           <label for="em">Email <span class="muted">(your tickets${ev.secret ? ' and the address' : ''} go here)</span></label><input class="i" id="em" name="email" type="email" autocomplete="email" required>
           <label for="ph">Mobile</label><input class="i" id="ph" name="phone" type="tel" autocomplete="tel" required>
-          <label for="pc">Promo code <span class="muted">(optional)</span></label>
-          <div class="row" style="flex-wrap:nowrap"><input class="i" id="pc" name="promo" value="${esc(code)}" style="text-transform:uppercase" autocomplete="off"><button type="button" class="btn ghost" id="apply">Apply</button></div>
+          <div${Q.brand?.paper ? ' hidden' : ''}><label for="pc">Promo code <span class="muted">(optional)</span></label>
+          <div class="row" style="flex-wrap:nowrap"><input class="i" id="pc" name="promo" value="${esc(code)}" style="text-transform:uppercase" autocomplete="off"><button type="button" class="btn ghost" id="apply">Apply</button></div></div>
           ${promoNote}
           <label class="check"><input type="checkbox" name="optin"> Tell me about future events from ${esc(Q.brand?.name || 'Nexus')} and Nexus.</label>
           <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
