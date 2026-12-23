@@ -204,7 +204,7 @@ async function load() {
   if (document.visibilityState === 'visible') timer = setTimeout(load, next);
 }
 function start() {
-  const ART = 'https://nicolehernandez.co/images/casita-de-te-ticket.jpg';
+  const ART = 'https://nicolehernandez.co/images/casita-ticket-watercolor.jpg';
   if (DEMO) return show({ status: 'paid', note: 'I can’t wait to slow down for a night.', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte', wash: ['#3d7fd1', '#8fbbec', '#c98fa6'] }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
     tickets: [['Ana Sample', 'SAMPLE'], ["Ana Sample's Guest 1", 'SAMPL2']].map(([name, pin], i) => ({ id: 'sample-' + i, name, pin, tier: 'A seat at the table', status: 'valid', qrKey: 'sample' })) });
   [order = '', key = ''] = location.hash.replace(/^#\/?/, '').split('.');
