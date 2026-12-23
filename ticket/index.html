@@ -31,6 +31,10 @@ h1{font:700 1.7rem/1.1 Georgia,serif;color:var(--a);padding:0 20px;text-wrap:bal
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.branded h1,body.branded .name,.env p,.env b{font-family:Georgia,'Times New Roman',serif}
 .branded .art~.when{font-weight:700}.branded .art~.track .qr{width:min(66vw,300px,40vh)}
+.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;animation:paint 2.4s cubic-bezier(.2,.7,.2,1) backwards}
+.wash svg,.env svg{display:block;width:100%;height:100%}
+.env .front svg{opacity:.6}
+@keyframes paint{from{opacity:0;transform:scale(.82)}}
 .t.in .qr{border-style:dashed}.stamp b{display:block;font:italic 400 1.5rem/1.25 Georgia,serif;margin-bottom:8px;overflow-wrap:anywhere}
 /* The envelope: the ticket is already drawn behind it, so a tap skips straight to the QR code. */
 .env{position:fixed;inset:0;z-index:5;border:0;width:100%;background:none;color:var(--p);cursor:pointer;overflow:hidden;animation:gone .01s 2.3s forwards}
@@ -42,7 +46,7 @@ body.branded h1,body.branded .name,.env p,.env b{font-family:Georgia,'Times New 
 .env p{font-style:italic;font-size:1.15rem}.env b{display:block;margin-top:6px;font-weight:400;font-size:clamp(2rem,10vw,3rem);line-height:1.1;overflow-wrap:anywhere}
 .opening main{animation:rise .95s 1.3s cubic-bezier(.2,.8,.3,1) backwards}
 @keyframes flap{to{transform:scaleY(0)}}@keyframes down{to{transform:translateY(110vh)}}@keyframes fade{to{opacity:0}}@keyframes gone{to{visibility:hidden}}@keyframes rise{from{transform:translateY(70px)}}
-@media (prefers-reduced-motion:reduce){.env{display:none}.opening main{animation:none}}
+@media (prefers-reduced-motion:reduce){.env{display:none}.opening main,.wash{animation:none}}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
 </style>
 </head>
@@ -113,6 +117,10 @@ function show(o) {
   document.title = (ev.title || 'Your ticket') + ' · Ticket';
   const art = b && /^https:\/\//.test(b.art || '') ? el('img', 'art', null, m) : null;
   document.body.classList.toggle('branded', !!b);
+  if (b && b.wash && !document.querySelector('.wash')) {
+    const p = wash(b.wash, [[1, 30, 90, 190, 150], [2, 390, 250, 110, 130], [1, 405, 520, 130, 150], [0, 10, 560, 105, 150], [2, 90, 800, 170, 90], [0, 370, 790, 170, 95]]);
+    if (p) { const w = el('div', 'wash', null, document.body); w.appendChild(p); if (b.opening && (DEMO || !store('nx_opened_' + order))) w.style.animationDelay = '1.3s'; } // it blooms as the envelope opens
+  }
   const h1 = el('h1', art ? 'sr' : '', ev.title || 'Your ticket', m);
   if (art) { art.alt = ''; art.width = 1080; art.height = 620; art.onerror = () => { art.remove(); h1.className = ''; }; art.src = b.art; } // no art, no problem: the name takes its place
   if (ev.when_text) el('p', 'when', ev.when_text, m);
@@ -144,16 +152,26 @@ function show(o) {
   else if (ev.where_text) { const a = el('a', '', ev.where_text, el('p', 'where', null, m)); a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(ev.where_text); a.target = '_blank'; a.rel = 'noopener'; }
   const all2 = el('a', '', 'All my tickets', el('p', 'more', null, m)); all2.href = '/#/tickets';
   draw();
-  if (b && b.opening && live.length) envelope(b.opening, first(all[0].name));
+  if (b && b.opening && live.length) envelope(b.opening, first(all[0].name), b.wash);
+}
+/** The event's watercolor: soft pools with uneven edges and paper grain. Drawn once, never redrawn, so it's light on phones. */
+function wash(colors, pools, soft) {
+  const c = (colors || []).filter(x => /^#[0-9a-f]{6}$/i.test(x)); if (c.length < 3) return null;
+  const id = 'w' + pools.length + '-', d = document.createElement('div');
+  d.innerHTML = `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+    <filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${soft || 3}" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 1.05" result="g2"/><feComposite in="b" in2="g2" operator="in"/></filter>
+    ${c.slice(0, 3).map((x, i) => `<radialGradient id="${id}${i}"><stop offset="0" stop-color="${x}" stop-opacity=".2"/><stop offset=".72" stop-color="${x}" stop-opacity=".46"/><stop offset="1" stop-color="${x}" stop-opacity=".72"/></radialGradient>`).join('')}</defs>
+    <g filter="url(#${id}f)">${pools.map(([i, x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id}${i})"/>`).join('')}</g></svg>`;
+  return d.firstChild;
 }
 const first = n => String(n || '').trim().split(/\s+/)[0];
 /** Once per order on each phone. Every later open, like the one at the door, goes straight to the QR code. */
-function envelope(line, name) {
+function envelope(line, name, colors) {
   const k = 'nx_opened_' + order;
   if (!DEMO && store(k)) return;
   store(k, 1);
   const env = el('button', 'env'); env.type = 'button'; env.setAttribute('aria-label', 'Show my ticket');
-  el('i', 'back', null, env); el('i', 'front', null, env); el('i', 'flap', null, env);
+  el('i', 'back', null, env); const f = el('i', 'front', null, env), p = wash(colors, [[1, 60, 300, 260, 230], [2, 400, 330, 190, 210], [1, 330, 690, 280, 230], [0, 30, 720, 240, 220], [2, 170, 860, 230, 130]], 16); if (p) f.appendChild(p); el('i', 'flap', null, env);
   const s = el('span', '', null, env); el('p', '', line, s); el('b', '', name, s);
   const done = () => { env.remove(); document.body.classList.remove('opening'); };
   env.onclick = done; setTimeout(done, 2400);
@@ -183,7 +201,7 @@ async function load() {
 }
 function start() {
   const ART = 'https://nicolehernandez.co/images/casita-de-te-ticket.jpg';
-  if (DEMO) return show({ status: 'paid', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte' }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
+  if (DEMO) return show({ status: 'paid', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte', wash: ['#3d7fd1', '#8fbbec', '#c98fa6'] }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
     tickets: [['Ana Sample', 'SAMPLE'], ["Ana Sample's Guest 1", 'SAMPL2']].map(([name, pin], i) => ({ id: 'sample-' + i, name, pin, tier: 'A seat at the table', status: 'valid', qrKey: 'sample' })) });
   [order = '', key = ''] = location.hash.replace(/^#\/?/, '').split('.');
   if (!/^[0-9a-f-]{36}$/.test(order) || key.length < 32) return message('This link doesn’t open a ticket', 'Open the whole link from your email, or find your tickets with your email address.', ['Find my tickets', '/#/tickets']);
