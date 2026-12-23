@@ -10,6 +10,7 @@
      const ev = await NexusTickets.event('casita-de-te-2027');   // price, seats left, sales state
      const pay = await NexusTickets.checkout({
        event, quantity, name, email, phone, marketing: false,
+       note: '',                                // optional, up to 400 characters: goes to the organizer and on the ticket
        mount: '#payment',                       // an empty element for the payment form
        onComplete: t => location.href = t.url   // t.url opens the buyer's live QR tickets
      });
@@ -64,7 +65,7 @@
     if (!mount) throw new Error('NexusTickets.checkout needs an element to show the payment form in.');
     try { await loadStripe(); } catch (e) { throw new Error('Payment couldn’t load. If you use an ad blocker, pause it for this page and try again.'); }
     if (!quotes[o.event]) { const e = await event(o.event); if (e.state !== 'on_sale') throw new Error(e.error || 'Tickets aren’t on sale right now.'); }
-    const res = await call({ event: o.event, quantity: Number(o.quantity) || 1, name: o.name, email: o.email, phone: o.phone, marketingOptIn: o.marketing === true, company: o.company || '' });
+    const res = await call({ event: o.event, quantity: Number(o.quantity) || 1, name: o.name, email: o.email, phone: o.phone, marketingOptIn: o.marketing === true, company: o.company || '', note: o.note || undefined });
     if (res.error || !res.clientSecret) { const err = new Error(res.error || 'Something went wrong. Please try again.'); err.soldOut = !!res.soldOut; throw err; }
     let form = null, open = true;
     const ticket = { ref: res.ticket, url: 'https://nexusglobal.info/ticket/#' + res.ticket, quantity: Number(o.quantity) || 1, name: o.name };
@@ -135,6 +136,15 @@
     box.querySelector('.nxt-back').onclick = () => { if (pay) pay.close(); pay = null; s('pay').hidden = true; f.hidden = false; };
   }
 
+  /** Sends the organizer a note without buying a ticket. Resolves to { ok } or { error }. */
+  async function note(o) {
+    try {
+      const r = await fetch(API.replace('create-guest-checkout', 'postcard-note'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: o.event, note: o.note, name: o.name, email: o.email }) });
+      const d = await r.json().catch(() => ({}));
+      return r.ok && d.ok ? { ok: true } : { error: d.error || 'Your note didn’t go through. Please try again.' };
+    } catch (e) { return { error: 'Your note didn’t go through. Check your connection and try again.' }; }
+  }
+
   /** The first problem with a buyer's details, or null. */
   function check(d) {
     if (String(d.name || '').trim().length < 2) return { field: 'name', message: 'Please enter your full name.' };
@@ -143,7 +153,7 @@
     return null;
   }
 
-  window.NexusTickets = { event, checkout, check };
+  window.NexusTickets = { event, checkout, check, note };
   const start = () => document.querySelectorAll('[data-nexus-tickets]').forEach(form);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

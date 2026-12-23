@@ -26,6 +26,7 @@ h1{font:700 1.7rem/1.1 Georgia,serif;color:var(--a);padding:0 20px;text-wrap:bal
 .nav button{width:46px;height:46px;border:2px solid var(--a);border-radius:var(--r);background:none;color:var(--a);font-size:22px;line-height:1;cursor:pointer}.nav button:disabled{opacity:.3}
 .live{margin-top:12px;font-size:.95rem;font-variant-numeric:tabular-nums}
 .where{margin-top:12px;padding:0 20px}a{color:var(--a)}.loc{margin:14px 20px 0;padding:14px;border:2px solid var(--a);border-radius:14px;white-space:pre-line}
+.note{margin:18px 20px 0;padding:18px 20px;background:#fff;border:1px solid var(--a);text-align:left}.note b{color:var(--a);font-size:.9rem}.note p{margin-top:6px;font:italic 1.1rem/1.6 Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
 .more{margin-top:14px;font-size:.9rem}.msg{padding:0 28px;font-size:1.1rem}.msg p{margin-top:10px}
 .art{display:block;width:calc(100% - 40px);height:auto;margin:0 auto 12px;aspect-ratio:1080/620;object-fit:cover;border-radius:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -65,7 +66,7 @@ const SERVERS = ['https://valeivzqquetjjhspgjk.supabase.co', 'https://ljmeugrvvu
 const STEP = 15, DEMO = new URLSearchParams(location.search).has('demo'), m = document.getElementById('m');
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
 const el = (tag, cls, text, to) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; if (to) to.appendChild(d); return d; };
-let order = '', key = '', live = [], offset = 0, shown = '', timer = null, tries = 0;
+let order = '', key = '', live = [], offset = 0, shown = '', timer = null, tries = 0, note = null;
 
 function message(title, text, link) {
   shown = ''; live = []; m.replaceChildren();
@@ -74,7 +75,7 @@ function message(title, text, link) {
 }
 async function ask(url) {
   try {
-    const r = await fetch(url + '/functions/v1/guest-tickets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tickets: [{ order, key }] }) });
+    const r = await fetch(url + '/functions/v1/guest-tickets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tickets: [{ order, key }], note: note === null || undefined }) });
     if (!r.ok) return null;
     const d = await r.json();
     return { at: d.serverTime, o: (d.orders || [])[0] || { status: 'signed_out' } };
@@ -108,7 +109,7 @@ async function draw() {
   }
 }
 function show(o) {
-  const sig = JSON.stringify([o.status, o.tickets, o.location]);
+  const sig = JSON.stringify([o.status, o.tickets, o.location, o.note]);
   if (sig === shown) return; // nothing new, so don't move the page under their thumb
   const was = document.querySelector('.track'), keep = was ? Math.round(was.scrollLeft / was.clientWidth) : 0;
   shown = sig; live = []; m.replaceChildren();
@@ -150,6 +151,7 @@ function show(o) {
   const L = o.location;
   if (L) el('div', 'loc', L.released ? [L.address, L.details].filter(Boolean).join('\n') : 'The address opens here ' + new Date(L.releaseAt).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) + (L.area ? '\nArea: ' + L.area : ''), m);
   else if (ev.where_text) { const a = el('a', '', ev.where_text, el('p', 'where', null, m)); a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(ev.where_text); a.target = '_blank'; a.rel = 'noopener'; }
+  if (o.note) { const n = el('div', 'note', null, m); el('b', '', 'Your note', n); el('p', '', o.note, n); }
   const all2 = el('a', '', 'All my tickets', el('p', 'more', null, m)); all2.href = '/#/tickets';
   draw();
   if (b && b.opening && live.length) envelope(b.opening, first(all[0].name), b.wash);
@@ -186,7 +188,9 @@ async function load() {
     else message('No connection', 'Your ticket opens as soon as you have signal. You can also give the door your name.');
     next = 5000;
   } else if (a.o.status === 'paid' && (a.o.tickets || []).length) {
-    offset = a.at - Date.now(); store(cacheKey, { key, o: a.o }); show(a.o);
+    offset = a.at - Date.now();
+    if (typeof a.o.note === 'string') store('nx_note_' + order, note = a.o.note); else if (note) a.o.note = note; // what they wrote on the postcard, asked for once
+    store(cacheKey, { key, o: a.o }); show(a.o);
     // Also keep it in "My Tickets" on this phone
     const ref = order + '.' + key, list = store('nx_tickets') || []; if (!list.includes(ref)) store('nx_tickets', [ref, ...list].slice(0, 10));
   } else if (a.o.status === 'pending' || a.o.status === 'paid') {
@@ -201,10 +205,11 @@ async function load() {
 }
 function start() {
   const ART = 'https://nicolehernandez.co/images/casita-de-te-ticket.jpg';
-  if (DEMO) return show({ status: 'paid', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte', wash: ['#3d7fd1', '#8fbbec', '#c98fa6'] }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
+  if (DEMO) return show({ status: 'paid', note: 'I can’t wait to slow down for a night.', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte', wash: ['#3d7fd1', '#8fbbec', '#c98fa6'] }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
     tickets: [['Ana Sample', 'SAMPLE'], ["Ana Sample's Guest 1", 'SAMPL2']].map(([name, pin], i) => ({ id: 'sample-' + i, name, pin, tier: 'A seat at the table', status: 'valid', qrKey: 'sample' })) });
   [order = '', key = ''] = location.hash.replace(/^#\/?/, '').split('.');
   if (!/^[0-9a-f-]{36}$/.test(order) || key.length < 32) return message('This link doesn’t open a ticket', 'Open the whole link from your email, or find your tickets with your email address.', ['Find my tickets', '/#/tickets']);
+  note = store('nx_note_' + order);
   const saved = store('nx_one_' + order);
   if (saved && saved.key === key) show(saved.o); // instantly, then checked with the server
   load();
