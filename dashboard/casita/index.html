@@ -155,7 +155,7 @@ function render(d) {
   const notes = [];
   notes.push(sold ? `<b>${sold} ${sold === 1 ? 'guest has' : 'guests have'}</b> a seat at the table, ${left ? `${left} seats still open` : 'and the table is full'}.` : '<b>No tickets yet.</b> Share the link and the first seats will show here.');
   if (n(today) || n(yest)) notes.push(`<b>${n(today)}</b> sold today and <b>${n(yest)}</b> yesterday.`);
-  if (sold && days > 0) { const per = left / days; notes.push(left ? `To fill every seat by the 16th: about <b>${per < 1 ? '1 every ' + Math.round(1 / per) + ' days' : Math.ceil(per) + ' a day'}</b>.` : 'Every seat is taken before the night. ✨'); }
+  if (sold && days > 0) { const per = left / days; notes.push(left ? `To fill every seat by the 16th: about <b>${per < 1 ? '1 every ' + Math.round(1 / per) + ' days' : Math.ceil(per) + ' a day'}</b>.` : 'Every seat is taken before the night.'); }
   if (d.refunded) notes.push(`${d.refunded} ${d.refunded === 1 ? 'ticket was' : 'tickets were'} refunded.`);
   $('notes').innerHTML = notes.map(x => `<li>${x}</li>`).join('');
   $('sales').innerHTML = columns(fillDays(byDay));
