@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Casita de Té Dashboard</title>
+<link rel="icon" href="/favicon-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2c57;--blue:#1f4f9e;--sky:#8fbbec;--wash:#3d7fd1;--rose:#c98fa6;--blush:#f4e4ea;--paper:#fbf8f1;--card:#ffffff;--line:#dfe6f2;--muted:#5d6a8a;}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;
+  background:radial-gradient(ellipse 60% 40% at 8% 0%,rgba(143,187,236,.55),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 18%,rgba(201,143,166,.4),transparent 70%),radial-gradient(ellipse 70% 50% at 50% 110%,rgba(61,127,209,.3),transparent 70%),#eef3fa;}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.sheet{background:var(--paper);border-radius:28px;box-shadow:0 30px 80px rgba(29,44,87,.16);padding:26px 20px;position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:-40px -40px auto auto;width:260px;height:200px;background:radial-gradient(closest-side,rgba(143,187,236,.45),transparent),radial-gradient(closest-side at 30% 70%,rgba(201,143,166,.35),transparent);filter:blur(6px);pointer-events:none}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-style:italic;color:var(--blue);font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95;margin:0;position:relative}
+.eb{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--rose);margin-bottom:6px;position:relative}
+.sub{font-family:'Space Mono',monospace;font-size:.76rem;margin-top:8px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:relative}
+.btn{font:700 .8rem Inter,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch}
+.art{border-radius:22px;overflow:hidden;background:radial-gradient(circle at 25% 30%,rgba(143,187,236,.8),transparent 55%),radial-gradient(circle at 75% 70%,rgba(201,143,166,.6),transparent 55%),var(--blush);min-height:220px;position:relative}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art .cd{position:absolute;left:12px;bottom:12px;background:rgba(251,248,241,.92);border-radius:16px;padding:8px 12px;font:700 .72rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.art .cd b{display:block;font:italic 700 1.7rem 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;line-height:1}
+.ring{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;display:flex;gap:18px;align-items:center}
+.ring svg{flex:0 0 auto;width:150px;height:150px}
+.ring .big{font:italic 700 2.6rem 'Cormorant Garamond',serif;color:var(--blue);line-height:1}
+.ring p{margin:.3rem 0 0;color:var(--muted);font-size:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.kpi .l{font-family:'Space Mono',monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .v{font:italic 700 2.1rem 'Cormorant Garamond',serif;color:var(--blue);line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:.75rem;color:var(--muted)}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;color:var(--ink);font-size:1.5rem;margin:26px 0 10px}
+.card h2{margin:0 0 4px}
+.cap{font-size:.78rem;color:var(--muted);margin:0 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.cols{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:1.5px solid var(--ink)}
+.cols .c{flex:1;height:100%;display:flex;align-items:flex-end}
+.cols .c i{display:block;width:100%;background:linear-gradient(180deg,var(--wash),var(--blue));border-radius:5px 5px 0 0;min-height:2px}
+.cols .c.zero i{background:var(--line)}
+.ax{display:flex;justify-content:space-between;font:.66rem 'Space Mono',monospace;margin-top:4px;color:var(--muted)}
+.r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.r b{font-variant-numeric:tabular-nums}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--rose);border-radius:14px;padding:10px 12px;font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font:700 .64rem 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chip{font:700 .64rem 'Space Mono',monospace;padding:3px 8px;border:1.5px solid var(--blue);border-radius:99px;color:var(--blue);white-space:nowrap}
+.chip.in{background:var(--blue);color:#fff}
+.empty{color:var(--muted);font-size:.88rem;padding:8px 0;font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font:700 .76rem 'Space Mono',monospace;color:var(--blue);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;text-decoration:none;background:var(--card)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:600 .78rem Inter,sans-serif;padding:6px 9px;border-radius:8px;z-index:9;white-space:nowrap}
+#gate{max-width:400px;margin:10vh auto;text-align:center}
+#gate .art{height:200px;margin:-26px -20px 18px;border-radius:0}
+#gate input{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin:14px 0 8px}
+.err{color:#a3241b;min-height:1.3em;font-size:.85rem}
+.tip{font-size:.78rem;color:var(--muted);margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.ring{flex-direction:column;text-align:center}.sheet{padding:20px 14px;border-radius:22px}#gate .art{margin:-20px -14px 18px}}
+</style>
+</head>
+<body>
+<div id="tip" hidden></div>
+<div class="wrap">
+  <div id="gate" class="sheet">
+    <div class="art"><img src="https://nicolehernandez.co/images/casita-ticket-watercolor.jpg" alt=""></div>
+    <div class="eb">Nexus × Muñeca</div>
+    <h1>Casita de Té</h1>
+    <p class="sub">Ticket dashboard</p>
+    <form id="f"><input id="pass" type="password" placeholder="Passcode" aria-label="Passcode" required autocomplete="current-password">
+      <div class="err" id="err"></div><button class="btn" style="width:100%">Abrir · Open</button></form>
+  </div>
+  <div id="app" hidden>
+    <div class="sheet">
+      <div class="top">
+        <div><div class="eb">En vivo · Nexus × Muñeca</div><h1 id="title">Casita de Té</h1><div class="sub" id="when"></div></div>
+        <div><span class="sub" id="upd"></span> <button class="btn ghost" id="refresh">Refresh</button></div>
+      </div>
+
+      <div class="hero">
+        <div class="art"><img src="https://nicolehernandez.co/images/casita-ticket-watercolor.jpg" alt=""><div class="cd" id="countdown"></div></div>
+        <div class="ring" id="ring"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+
+      <h2>A cup of notes</h2>
+      <ul class="notes" id="notes"></ul>
+
+      <div class="two">
+        <div class="card"><h2>Tickets per day</h2><p class="cap">Website and the Nexus app together.</p><div id="sales"></div></div>
+        <div class="card"><h2>Where they bought</h2><p class="cap">The Nexus app or the website.</p><div id="where"></div></div>
+      </div>
+
+      <h2>La lista · Guest list</h2>
+      <div class="card"><div style="overflow-x:auto"><table id="guests"></table></div><div class="tip">Names only. Emails and phone numbers stay private with Nexus.</div></div>
+    </div>
+  </div>
+</div>
+<script>
+// Casita de Té sells on the Nexus app's server. The key is public by design; the passcode is checked by the server.
+const API = 'https://valeivzqquetjjhspgjk.supabase.co/rest/v1/rpc/ticket_event_dashboard';
+const KEY = 'sb_publishable_ZIsURGGqpS25wk8PO0jx7Q_b6y6r3Gi';
+const EVENT = 'casita-de-te-2027', STARTS = '2027-01-16T18:00:00-08:00';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = c => '$' + (c / 100).toFixed(2);
+const DAY = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+let pass = null; try { pass = sessionStorage.getItem('ct_pass'); } catch (e) {}
+async function load() {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ event_slug: EVENT, passcode: pass }) });
+  const d = await r.json(); if (d.error === 'wrong_passcode') throw new Error('pass'); if (!r.ok || d.error) throw new Error('load'); return d;
+}
+function kpi(l, v, s) { return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
+function columns(days) {
+  if (!days.length) return '<div class="empty">The first tickets will show here.</div>';
+  const m = Math.max(1, ...days.map(x => x.n));
+  return `<div class="cols" role="img" aria-label="Tickets sold per day">${days.map(x => `<div class="c${x.n ? '' : ' zero'}" data-tip="${esc(DAY(x.day) + ': ' + x.n)}"><i style="height:${x.n / m * 100}%"></i></div>`).join('')}</div><div class="ax"><span>${DAY(days[0].day)}</span><span>${DAY(days[days.length - 1].day)}</span></div>`;
+}
+function fillDays(list) {
+  if (!list.length) return [];
+  const m = {}; list.forEach(x => { m[x.day] = (m[x.day] || 0) + x.tickets; });
+  const keys = Object.keys(m).sort(), out = [];
+  const end = new Date(Math.max(Date.parse(keys[keys.length - 1] + 'T12:00:00Z'), Date.now()));
+  for (let d = new Date(keys[0] + 'T12:00:00Z'); d <= end; d.setUTCDate(d.getUTCDate() + 1)) { const k = d.toISOString().slice(0, 10); out.push({ day: k, n: m[k] || 0 }); }
+  return out;
+}
+function render(d) {
+  const cap = d.capacity || 40, sold = d.tickets_sold, left = Math.max(0, cap - sold - (d.sold_elsewhere || 0));
+  $('title').textContent = d.title; $('when').textContent = d.when + ' · ' + d.where;
+  $('upd').textContent = 'Updated ' + new Date(d.generated_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const days = Math.ceil((Date.parse(STARTS) - Date.now()) / 864e5);
+  $('countdown').innerHTML = days > 1 ? `<b>${days} days</b>until tea` : days === 1 ? '<b>Mañana</b>tomorrow' : days === 0 ? '<b>¡Hoy!</b>tonight' : '<b>Gracias</b>it was lovely';
+  // A teacup ring: share of seats taken
+  const f = Math.min(1, sold / cap), R = 62, C = 2 * Math.PI * R;
+  $('ring').innerHTML = `<svg viewBox="0 0 150 150" role="img" aria-label="${sold} of ${cap} seats taken"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fbbec"/><stop offset=".55" stop-color="#3d7fd1"/><stop offset="1" stop-color="#c98fa6"/></linearGradient></defs>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="#dfe6f2" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 75 75)"/>
+    <text x="75" y="80" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="700" font-size="30" fill="#1f4f9e">${Math.round(f * 100)}%</text></svg>
+    <div><div class="eb">Seats at the table</div><div class="big">${sold} of ${cap}</div><p>${left ? `${left} seats still open.` : 'Sold out. ¡Qué bonito!'}</p></div>`;
+  const inApp = (d.by_source || {}).app || 0;
+  $('kpis').innerHTML = kpi('Tickets sold', sold, d.orders + ' orders')
+    + kpi('Seats left', left, 'of ' + cap)
+    + kpi('Ticket revenue', money(d.ticket_cents), money(d.gross_cents) + ' collected incl. fees')
+    + kpi('Checked in', d.checked_in, 'of ' + sold + ' at the door');
+  const byDay = d.by_day || [], today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const yest = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const n = x => (byDay.find(b => b.day === x) || {}).tickets || 0;
+  const notes = [];
+  notes.push(sold ? `<b>${sold} ${sold === 1 ? 'guest has' : 'guests have'}</b> a seat at the table, ${left ? `${left} seats still open` : 'and the table is full'}.` : '<b>No tickets yet.</b> Share the link and the first seats will show here.');
+  if (n(today) || n(yest)) notes.push(`<b>${n(today)}</b> sold today and <b>${n(yest)}</b> yesterday.`);
+  if (sold && days > 0) { const per = left / days; notes.push(left ? `To fill every seat by the 16th: about <b>${per < 1 ? '1 every ' + Math.round(1 / per) + ' days' : Math.ceil(per) + ' a day'}</b>.` : 'Every seat is taken before the night. ✨'); }
+  if (d.refunded) notes.push(`${d.refunded} ${d.refunded === 1 ? 'ticket was' : 'tickets were'} refunded.`);
+  $('notes').innerHTML = notes.map(x => `<li>${x}</li>`).join('');
+  $('sales').innerHTML = columns(fillDays(byDay));
+  $('where').innerHTML = sold ? `<div class="r"><span>Nexus app</span><b>${inApp}</b></div><div class="r"><span>Website</span><b>${Math.max(0, sold - inApp)}</b></div>` : '<div class="empty">Nothing yet.</div>';
+  $('guests').innerHTML = '<tr><th>#</th><th>Name</th><th>Ticket</th><th>Door</th></tr>' + ((d.guests || []).slice().sort((a, b) => a.name.localeCompare(b.name)).map((g, i) => `<tr><td>${i + 1}</td><td>${esc(g.name)}</td><td>${esc(g.tier)}</td><td>${g.in ? `<span class="chip in">In · ${new Date(g.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>` : '<span class="chip">Not yet</span>'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">The guest list fills in as tickets sell.</td></tr>');
+}
+const tip = $('tip');
+document.addEventListener('pointerover', e => { const el = e.target.closest('[data-tip]'); if (!el) { tip.hidden = true; return; } tip.textContent = el.dataset.tip; tip.hidden = false; });
+document.addEventListener('pointermove', e => { if (tip.hidden) return; tip.style.left = Math.max(8, Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
+async function open() {
+  $('err').textContent = '';
+  try { const d = await load(); try { sessionStorage.setItem('ct_pass', pass); } catch (e) {} $('gate').hidden = true; $('app').hidden = false; render(d); }
+  catch (e) { $('gate').hidden = false; $('app').hidden = true; $('err').textContent = e.message === 'pass' ? 'That passcode isn’t right.' : 'Couldn’t reach the server. Try again.'; }
+}
+$('f').onsubmit = e => { e.preventDefault(); pass = $('pass').value; open(); };
+$('refresh').onclick = open;
+setInterval(() => { if (!$('app').hidden) load().then(render).catch(() => {}); }, 60000);
+if (pass) open();
+</script>
+</body>
+</html>
