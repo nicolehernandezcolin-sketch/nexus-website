@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your ticket · Nexus</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon-48.png">
+<link rel="preconnect" href="https://valeivzqquetjjhspgjk.supabase.co" crossorigin>
+<style>
+:root{--a:#3E4A26;--p:#F2EEE4;--i:#1F201C;--r:99px}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:var(--p);color:var(--i);font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:max(18px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom));text-align:center}
+main{width:100%;max-width:460px;margin:auto 0}
+h1{font:700 1.7rem/1.1 Georgia,serif;color:var(--a);padding:0 20px;text-wrap:balance}
+.when{margin-top:4px;padding:0 20px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:14px}.track::-webkit-scrollbar{display:none}
+.t{flex:0 0 100%;scroll-snap-align:center;padding:0 20px}
+.qr{position:relative;width:min(78vw,340px,52vh);aspect-ratio:1;margin:0 auto;padding:14px;background:#fff;border:3px solid var(--a);border-radius:18px}
+.qr svg{display:block;width:100%;height:100%}
+.t.off .qr svg{opacity:.12}.stamp{position:absolute;inset:0;display:grid;place-content:center;padding:16px;font-weight:700;font-size:1.3rem;color:var(--a)}
+.name{margin-top:12px;font-weight:700;font-size:1.35rem;overflow-wrap:anywhere}.no{margin-top:2px}.no b{letter-spacing:.06em}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.nav button{width:46px;height:46px;border:2px solid var(--a);border-radius:var(--r);background:none;color:var(--a);font-size:22px;line-height:1;cursor:pointer}.nav button:disabled{opacity:.3}
+.live{margin-top:12px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.where{margin-top:12px;padding:0 20px}a{color:var(--a)}.loc{margin:14px 20px 0;padding:14px;border:2px solid var(--a);border-radius:14px;white-space:pre-line}
+.more{margin-top:14px;font-size:.9rem}.msg{padding:0 28px;font-size:1.1rem}.msg p{margin-top:10px}
+.art{display:block;width:calc(100% - 40px);height:auto;margin:0 auto 12px;aspect-ratio:1080/620;object-fit:cover;border-radius:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.branded h1,body.branded .name,.env p,.env b{font-family:Georgia,'Times New Roman',serif}
+.branded .art~.when{font-weight:700}.branded .art~.track .qr{width:min(66vw,300px,40vh)}
+.t.in .qr{border-style:dashed}.stamp b{display:block;font:italic 400 1.5rem/1.25 Georgia,serif;margin-bottom:8px;overflow-wrap:anywhere}
+/* The envelope: the ticket is already drawn behind it, so a tap skips straight to the QR code. */
+.env{position:fixed;inset:0;z-index:5;border:0;width:100%;background:none;color:var(--p);cursor:pointer;overflow:hidden;animation:gone .01s 2.3s forwards}
+.env i{position:absolute;left:0;right:0;background:var(--a)}
+.env .back{inset:0;animation:fade .5s 1.2s ease-out forwards}
+.env .front{top:0;bottom:0;clip-path:polygon(0 0,50% 34%,100% 0,100% 100%,0 100%);filter:brightness(1.1);animation:down .95s 1.25s cubic-bezier(.6,0,.3,1) forwards}
+.env .flap{top:0;height:34%;clip-path:polygon(0 0,100% 0,50% 100%);filter:brightness(.88);transform-origin:top;animation:flap .5s .85s ease-in forwards}
+.env span{position:absolute;left:24px;right:24px;top:50%;animation:down .95s 1.25s cubic-bezier(.6,0,.3,1) forwards}
+.env p{font-style:italic;font-size:1.15rem}.env b{display:block;margin-top:6px;font-weight:400;font-size:clamp(2rem,10vw,3rem);line-height:1.1;overflow-wrap:anywhere}
+.opening main{animation:rise .95s 1.3s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes flap{to{transform:scaleY(0)}}@keyframes down{to{transform:translateY(110vh)}}@keyframes fade{to{opacity:0}}@keyframes gone{to{visibility:hidden}}@keyframes rise{from{transform:translateY(70px)}}
+@media (prefers-reduced-motion:reduce){.env{display:none}.opening main{animation:none}}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="m"><p class="msg" role="status">Opening your ticket…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script>
+/* ════════════════════════════════════════════
+   ONE ORDER'S TICKETS — nexusglobal.info/ticket/#<order>.<key>
+   Where every ticket email's button goes: the QR code, right away, with nothing to sign in to.
+   The key after the # never reaches a server log; guest-tickets checks it. The QR changes every
+   15 seconds (NXT2.<ticket>.<step>.<signature>, checked by door-check-in). The last good copy
+   stays on this phone, so it still opens with no signal. ?demo shows a sample.
+════════════════════════════════════════════ */
+const SERVERS = ['https://valeivzqquetjjhspgjk.supabase.co', 'https://ljmeugrvvuxglwfyhxhj.supabase.co'];
+const STEP = 15, DEMO = new URLSearchParams(location.search).has('demo'), m = document.getElementById('m');
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
+const el = (tag, cls, text, to) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; if (to) to.appendChild(d); return d; };
+let order = '', key = '', live = [], offset = 0, shown = '', timer = null, tries = 0;
+
+function message(title, text, link) {
+  shown = ''; live = []; m.replaceChildren();
+  const box = el('div', 'msg', null, m); box.setAttribute('role', 'status'); el('h1', '', title, box); if (text) el('p', '', text, box);
+  if (link) { const a = el('a', '', link[0], el('p', '', null, box)); a.href = link[1]; }
+}
+async function ask(url) {
+  try {
+    const r = await fetch(url + '/functions/v1/guest-tickets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tickets: [{ order, key }] }) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return { at: d.serverTime, o: (d.orders || [])[0] || { status: 'signed_out' } };
+  } catch (e) { return null; }
+}
+/** The first server that knows this order wins; the other one never holds it up. */
+function find() {
+  return new Promise(done => {
+    let left = SERVERS.length, down = 0;
+    SERVERS.forEach(u => ask(u).then(a => {
+      if (a && a.o.status !== 'signed_out') done(a);
+      if (!a) down++;
+      if (!--left) done(down ? null : { o: { status: 'signed_out' } });
+    }));
+  });
+}
+async function sign(qrKey, id, step) {
+  const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(qrKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(id + '.' + step)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
+}
+async function draw() {
+  const now = Date.now() + offset, step = Math.floor(now / 1000 / STEP), c = document.querySelector('.live');
+  if (c) c.textContent = live.length ? 'Live · ' + new Date(now).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
+  for (const l of live) {
+    if (l.step === step) continue;
+    l.step = step;
+    try {
+      const q = qrcode(0, 'M'); q.addData('NXT2.' + l.t.id + '.' + step + '.' + await sign(l.t.qrKey, l.t.id, step)); q.make();
+      l.box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { l.step = null; l.box.replaceChildren(el('span', 'stamp', 'QR code couldn’t load. Give the door your name.')); }
+  }
+}
+function show(o) {
+  const sig = JSON.stringify([o.status, o.tickets, o.location]);
+  if (sig === shown) return; // nothing new, so don't move the page under their thumb
+  const was = document.querySelector('.track'), keep = was ? Math.round(was.scrollLeft / was.clientWidth) : 0;
+  shown = sig; live = []; m.replaceChildren();
+  const ev = o.event || {}, b = o.brand, css = document.documentElement.style, hex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+  if (b && hex(b.accent) && hex(b.paper) && hex(b.ink)) { css.setProperty('--a', b.accent); css.setProperty('--p', b.paper); css.setProperty('--i', b.ink); css.setProperty('--r', { pill: '99px', rounded: '10px' }[b.shape] || '0px'); }
+  document.title = (ev.title || 'Your ticket') + ' · Ticket';
+  const art = b && /^https:\/\//.test(b.art || '') ? el('img', 'art', null, m) : null;
+  document.body.classList.toggle('branded', !!b);
+  const h1 = el('h1', art ? 'sr' : '', ev.title || 'Your ticket', m);
+  if (art) { art.alt = ''; art.width = 1080; art.height = 620; art.onerror = () => { art.remove(); h1.className = ''; }; art.src = b.art; } // no art, no problem: the name takes its place
+  if (ev.when_text) el('p', 'when', ev.when_text, m);
+  const all = (o.tickets || []).filter(t => t.status !== 'refunded'), track = el('div', 'track', null, m);
+  all.forEach((t, i) => {
+    const c = el('section', 't' + (t.status === 'valid' ? '' : ' off in'), null, track), box = el('div', 'qr', null, c);
+    c.setAttribute('aria-label', `Ticket ${i + 1} of ${all.length}, ${t.name}`);
+    if (t.status === 'valid') live.push({ t, box, step: null });
+    else {
+      const s = el('span', 'stamp', null, box);
+      if (b && b.welcome) el('b', '', b.welcome + ', ' + first(t.name), s);
+      s.append('Checked in' + (t.checkedInAt ? ' ' + new Date(t.checkedInAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''));
+    }
+    el('p', 'name', t.name, c);
+    if (t.pin) el('b', '', '#' + t.pin.slice(0, 3) + ' ' + t.pin.slice(3), el('p', 'no', t.tier + ' ', c));
+  });
+  if (all.length > 1) {
+    const nav = el('div', 'nav', null, m), prev = el('button', '', '‹', nav), label = el('span', '', '', nav), next = el('button', '', '›', nav);
+    prev.type = next.type = 'button'; prev.setAttribute('aria-label', 'Previous ticket'); next.setAttribute('aria-label', 'Next ticket');
+    const at = () => Math.round(track.scrollLeft / track.clientWidth), upd = () => { const i = at(); label.textContent = `Ticket ${i + 1} of ${all.length}`; prev.disabled = i === 0; next.disabled = i === all.length - 1; };
+    prev.onclick = () => track.scrollTo({ left: (at() - 1) * track.clientWidth, behavior: 'smooth' });
+    next.onclick = () => track.scrollTo({ left: (at() + 1) * track.clientWidth, behavior: 'smooth' });
+    track.addEventListener('scroll', upd, { passive: true });
+    track.scrollLeft = keep * track.clientWidth; upd();
+  }
+  el('p', 'live', '', m);
+  const L = o.location;
+  if (L) el('div', 'loc', L.released ? [L.address, L.details].filter(Boolean).join('\n') : 'The address opens here ' + new Date(L.releaseAt).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) + (L.area ? '\nArea: ' + L.area : ''), m);
+  else if (ev.where_text) { const a = el('a', '', ev.where_text, el('p', 'where', null, m)); a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(ev.where_text); a.target = '_blank'; a.rel = 'noopener'; }
+  const all2 = el('a', '', 'All my tickets', el('p', 'more', null, m)); all2.href = '/#/tickets';
+  draw();
+  if (b && b.opening && live.length) envelope(b.opening, first(all[0].name));
+}
+const first = n => String(n || '').trim().split(/\s+/)[0];
+/** Once per order on each phone. Every later open, like the one at the door, goes straight to the QR code. */
+function envelope(line, name) {
+  const k = 'nx_opened_' + order;
+  if (!DEMO && store(k)) return;
+  store(k, 1);
+  const env = el('button', 'env'); env.type = 'button'; env.setAttribute('aria-label', 'Show my ticket');
+  el('i', 'back', null, env); el('i', 'front', null, env); el('i', 'flap', null, env);
+  const s = el('span', '', null, env); el('p', '', line, s); el('b', '', name, s);
+  const done = () => { env.remove(); document.body.classList.remove('opening'); };
+  env.onclick = done; setTimeout(done, 2400);
+  document.body.classList.add('opening'); document.body.appendChild(env);
+}
+async function load() {
+  clearTimeout(timer);
+  const cacheKey = 'nx_one_' + order, saved = store(cacheKey), a = await find();
+  let next = 20000;
+  if (!a) { // no signal: the last good copy, if there is one
+    if (saved && saved.key === key) show(saved.o);
+    else message('No connection', 'Your ticket opens as soon as you have signal. You can also give the door your name.');
+    next = 5000;
+  } else if (a.o.status === 'paid' && (a.o.tickets || []).length) {
+    offset = a.at - Date.now(); store(cacheKey, { key, o: a.o }); show(a.o);
+    // Also keep it in "My Tickets" on this phone
+    const ref = order + '.' + key, list = store('nx_tickets') || []; if (!list.includes(ref)) store('nx_tickets', [ref, ...list].slice(0, 10));
+  } else if (a.o.status === 'pending' || a.o.status === 'paid') {
+    message('Confirming your payment…', ++tries > 15 ? 'This is taking longer than usual. Your ticket will also come by email.' : 'Your ticket shows up here in a moment.'); next = 2000;
+  } else {
+    try { localStorage.removeItem(cacheKey); } catch (e) {}
+    if (a.o.status === 'refunded') message('This ticket was refunded', 'It no longer opens the door.');
+    else message('This link doesn’t open a ticket', 'Open the whole link from your email, or find your tickets with your email address.', ['Find my tickets', '/#/tickets']);
+    return;
+  }
+  if (document.visibilityState === 'visible') timer = setTimeout(load, next);
+}
+function start() {
+  const ART = 'https://nicolehernandez.co/images/casita-de-te-ticket.jpg';
+  if (DEMO) return show({ status: 'paid', brand: { accent: '#1f4f9e', paper: '#fbf8f1', ink: '#1d2c57', shape: 'pill', art: ART, opening: 'una invitación para', welcome: 'Qué gusto verte' }, event: { title: 'Casita de Té', when_text: 'Sat, Jan 16 · 6–9 PM', where_text: 'Muñeca, 710 13th St #202, San Diego' },
+    tickets: [['Ana Sample', 'SAMPLE'], ["Ana Sample's Guest 1", 'SAMPL2']].map(([name, pin], i) => ({ id: 'sample-' + i, name, pin, tier: 'A seat at the table', status: 'valid', qrKey: 'sample' })) });
+  [order = '', key = ''] = location.hash.replace(/^#\/?/, '').split('.');
+  if (!/^[0-9a-f-]{36}$/.test(order) || key.length < 32) return message('This link doesn’t open a ticket', 'Open the whole link from your email, or find your tickets with your email address.', ['Find my tickets', '/#/tickets']);
+  const saved = store('nx_one_' + order);
+  if (saved && saved.key === key) show(saved.o); // instantly, then checked with the server
+  load();
+}
+setInterval(draw, 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && order && !DEMO) load(); });
+addEventListener('hashchange', () => { shown = ''; start(); });
+start();
+</script>
+</body>
+</html>

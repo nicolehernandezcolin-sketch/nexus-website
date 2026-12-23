@@ -8865,8 +8865,8 @@ async function nxOpenEvents(slug) {
 }
 function nxFromHash() {
   const h = location.hash;
-  // Old-style links from before tickets needed this device or an email code: remember the order, open the wallet.
-  if (h.startsWith('#/ticket/')) { nxSave(h.slice(9)); nxOpenTickets(); return true; }
+  // Links in emails sent before the ticket page existed go straight to it.
+  if (h.startsWith('#/ticket/')) { nxSave(h.slice(9)); location.replace('/ticket/#' + h.slice(9)); return true; }
   if (h === '#/tickets') { nxOpenTickets(); return true; }
   if (h === '#/events' || h.startsWith('#/events/')) { nxOpenEvents(h.slice(9)); return true; }
   nxHide('nx-events');

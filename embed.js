@@ -67,7 +67,7 @@
     const res = await call({ event: o.event, quantity: Number(o.quantity) || 1, name: o.name, email: o.email, phone: o.phone, marketingOptIn: o.marketing === true, company: o.company || '' });
     if (res.error || !res.clientSecret) { const err = new Error(res.error || 'Something went wrong. Please try again.'); err.soldOut = !!res.soldOut; throw err; }
     let form = null, open = true;
-    const ticket = { ref: res.ticket, url: 'https://nexusglobal.info/#/ticket/' + res.ticket, quantity: Number(o.quantity) || 1, name: o.name };
+    const ticket = { ref: res.ticket, url: 'https://nexusglobal.info/ticket/#' + res.ticket, quantity: Number(o.quantity) || 1, name: o.name };
     const close = () => {
       if (!open) return; open = false;
       if (form) try { (form.destroy || form.unmount).call(form); } catch (e) {}
