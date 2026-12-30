@@ -4252,6 +4252,43 @@ textarea.finput{resize:vertical;min-height:110px;}
 .seat-row--reel .seat-cushion{background:#c21010;border-color:#8a0b0b;}
 .seat-row--reel .seat-row-label img{width:min(46vw,230px);height:auto;display:block;margin:0 auto;}
 .seat-row--reel:hover{background:rgba(229,172,49,.16);}
+/* REELFilms, refined: cream page, mustard kept for the marquee, softer cards, rounded buttons */
+#film-reel{--rm:#e5ac31;--rb:#1a17b8;--rr:#c21010;--rc:#ffffff;--ink:#17140d;--line:rgba(23,20,13,.12);--paper:#fbf6ea;
+  background:var(--paper);color:var(--ink);padding:1.2rem clamp(1rem,4vw,2rem) 6rem;}
+#film-theater:has(#film-reel.fsactive),#film-theater:has(#film-reel.fsactive) #film-nav{background:#fbf6ea;}
+#film-theater:has(#film-reel.fsactive) #film-nav{border-bottom:1px solid rgba(23,20,13,.08);}
+#film-reel .reel-hero{background:var(--rm);border-radius:28px;margin:.4rem 0 2.2rem;padding:2.4rem 1.2rem;box-shadow:0 24px 60px rgba(150,105,10,.22);position:relative;overflow:hidden;}
+#film-reel .reel-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#fff6d8 0 10px,transparent 10px 22px);opacity:.55;}
+#film-reel[data-view] .reel-hero{padding:1.6rem 1rem 1.9rem;margin-bottom:1.8rem;}
+.reel-tag{font-size:clamp(1.05rem,3vw,1.4rem);font-weight:600;}
+.reel-tabs{gap:10px;margin-bottom:2.4rem;}
+.reel-tabs a,.reel-tabs a + a{border-radius:18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(23,20,13,.06);}
+.reel-tabs a b{color:var(--rb);} .reel-tabs a + a b{color:var(--rr);}
+.reel-tabs a:hover{background:#fff;border-color:var(--ink);}
+#film-reel[data-view=tickets] .reel-tabs a[data-reel-view=tickets]{background:var(--rb);border-color:var(--rb);color:#fff;} #film-reel[data-view=tickets] .reel-tabs a[data-reel-view=tickets] b{color:#fff;}
+#film-reel[data-view=submit] .reel-tabs a[data-reel-view=submit]{background:var(--rr);border-color:var(--rr);color:#fff;} #film-reel[data-view=submit] .reel-tabs a[data-reel-view=submit] b{color:#fff;}
+#film-reel[data-view=tickets] .reel-tabs a[data-reel-view=submit],#film-reel[data-view=submit] .reel-tabs a[data-reel-view=tickets]{background:#fff;color:var(--ink);border-color:var(--line);}
+.reel-lede{font-weight:600;letter-spacing:-.01em;margin:2.2rem auto 2.6rem;}
+.reel-card{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:24px;box-shadow:0 18px 44px rgba(23,20,13,.08);font-family:'Noto Sans',sans-serif;}
+.reel-card-k{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rr);}
+.reel-card-v{font-family:'Special Elite',monospace;color:var(--rr);}
+.reel-card-d{color:#4a4436;font-size:1rem;} .reel-count{font-size:.92rem;color:#6b6352;}
+.reel-ticket{border:1.5px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;}
+.reel-tk,.reel-tk:first-child{border-left:1.5px solid var(--line);padding:1.1rem 1.1rem 1.2rem;} .reel-tk:first-child{border-left:0;}
+.reel-tk-l{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7a705c;}
+.reel-tk-v{font-size:1.15rem;}
+.reel-rule{height:3.4rem;}
+.reel-h{font-weight:700;letter-spacing:-.01em;}
+.reel-btn,button.reel-btn{border-radius:99px;border-width:0;padding:.95rem 1.7rem;box-shadow:0 10px 24px rgba(26,23,184,.25);}
+.reel-btn:hover{background:var(--ink);}
+.reel-btn--ghost,button.reel-btn--ghost{box-shadow:none;border:1.5px solid var(--rb);}
+.reel-steps li{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.2rem 1.2rem 1.3rem;}
+.reel-steps b{font-family:'Special Elite',monospace;}
+.reel-form{background:#fff;border:1.5px solid var(--line);border-radius:24px;box-shadow:0 18px 44px rgba(23,20,13,.07);}
+.reel-form .finput{border:1.5px solid rgba(23,20,13,.22);border-radius:12px;}
+.reel-close{font-weight:600;}
+@media (max-width:640px){.reel-ticket{grid-template-columns:1fr;} .reel-tk,.reel-tk:first-child{border-left:0;border-top:1.5px solid var(--line);} .reel-tk:first-child{border-top:0;}}
+
 
 @media(max-width:640px){
   .reel-ticket{grid-template-columns:1fr;} .reel-tk,.reel-tk:first-child{border-left:0;border-top:3px solid #000;padding:1rem 0;} .reel-tk:first-child{border-top:0;}
@@ -4699,15 +4736,6 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
         <div class="seats-label">Choose Your Section</div>
         <div class="seat-rows">
 
-          <!-- Movie Night Pajama Party (Nexus + BWSD), its own event, not REELFilms -->
-          <a class="seat-row seat-row--pj" href="#" data-filmsub="film-pajama">
-            <div class="seats"><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div></div>
-            <div class="seat-row-label">Movie Night <em>Pajama Party</em></div>
-            <div class="seat-row-sub">Sun, Dec 13 &nbsp;·&nbsp; UltraStar Coronado Village Theatre &nbsp;·&nbsp; Tickets $26</div>
-          </a>
-
-          <div class="row-div"></div>
-
           <!-- REELFilms -->
           <a class="seat-row seat-row--reel" href="#" data-filmsub="film-reel">
             <div class="seats">
@@ -4724,7 +4752,16 @@ body:has(.nx-ov:not([hidden])) .bb-sticky{display:none;}
               <div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
             </div>
             <div class="seat-row-label"><img src="images/reelfilms-logo.svg" alt="REELFilms" width="525" height="86"></div>
-            <div class="seat-row-sub" id="reel-seat-sub">January 23 · Submissions Open</div>
+            <div class="seat-row-sub" id="reel-seat-sub">Sat, January 23 · Tickets on sale</div>
+          </a>
+
+          <div class="row-div"></div>
+
+          <!-- Movie Night Pajama Party (Nexus + BWSD), its own event, not REELFilms -->
+          <a class="seat-row seat-row--pj" href="#" data-filmsub="film-pajama">
+            <div class="seats"><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div><div class="seat"><div class="seat-back"></div><div class="seat-cushion"></div></div></div>
+            <div class="seat-row-label">Movie Night <em>Pajama Party</em></div>
+            <div class="seat-row-sub">Sun, Dec 13 &nbsp;·&nbsp; Sold out &nbsp;·&nbsp; Thank you, San Diego</div>
           </a>
 
           <div class="row-div"></div>
